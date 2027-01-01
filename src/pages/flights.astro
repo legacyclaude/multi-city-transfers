@@ -1,0 +1,293 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title='Kerikeri (KKE) Flights — Every Air New Zealand Service | Bay of Islands Transfers'>
+<style is:global>
+  :root{
+    --night:#16102b;--panel:#241a47;--ink:#1c1630;--ink-soft:#5f5873;--page:#f4f0ea;--surface:#fff;
+    --coral:#f0574b;--coral-d:#d23a2e;--gold:#f5a524;--mint:#28d3a7;--line:#ebe4d8;--line-n:#3a2d63;--cream:#efe7da;
+    --sans:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    --grad:linear-gradient(100deg,#f0574b,#f5a524);
+    --shadow:0 2px 4px rgba(20,16,40,.05),0 16px 44px rgba(20,16,40,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--page);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:0}
+  a{color:var(--coral-d);text-decoration:none}a:hover{opacity:.75}
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin:0 0 16px;color:var(--coral)}
+  .btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font-size:.9rem;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,16,40,.22);color:#fff}
+  .btn.grad{background:var(--grad);color:#2a1600}.btn.coral{background:var(--coral)}.btn.coral:hover{background:var(--coral-d)}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+
+  header.bar{position:absolute;top:0;left:0;right:0;z-index:40}
+  .bar .wrap{max-width:1160px;display:flex;align-items:center;justify-content:space-between;height:80px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:-.03em;font-size:1.2rem}
+  .logo .dot{width:11px;height:11px;border-radius:50%;background:var(--grad)}
+  nav.links a{margin-left:26px;font-size:.88rem;color:#bdb3d8;font-weight:600}
+  nav.links a:hover{color:#fff;opacity:1}
+
+  .hero{background:radial-gradient(1100px 600px at 80% -5%,rgba(240,87,75,.4),transparent 55%),
+        radial-gradient(800px 500px at 0% 100%,rgba(245,165,36,.18),transparent 55%),var(--night);color:#fff;padding:128px 0 64px}
+  .hero .wrap{max-width:1160px}
+  .hero .eyebrow{color:var(--gold)}
+  .hero h1{font-size:2.9rem;max-width:18ch;margin:0 0 18px}
+  .hero p.lead{font-size:1.15rem;color:#cabfe4;max-width:60ch;margin:0}
+  .hero .updated{font-family:var(--mono);font-size:.74rem;color:#9fe8cf;margin-top:18px;letter-spacing:.08em}
+
+  section{padding:56px 0}
+  .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2.grp{font-size:1.5rem;margin:0 0 6px}
+  .grpsub{color:var(--ink-soft);margin:0 0 26px;font-size:.98rem}
+
+  /* flight article */
+  .fl{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:28px;margin-bottom:20px;position:relative;overflow:hidden}
+  .fl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad)}
+  .fl h3{font-size:1.35rem;margin:0 0 4px}
+  .fl .route{font-family:var(--mono);font-size:.82rem;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:16px}
+  .fl .lead{font-size:1rem;margin:0 0 18px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 18px}
+  .facts .f{background:var(--page);border-radius:10px;padding:12px 14px}
+  .facts .f span{display:block;font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:5px}
+  .facts .f b{font-size:1.02rem}
+  .ground h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin:0 0 10px}
+  .ground ul{list-style:none;margin:0 0 18px;padding:0}
+  .ground li{padding:8px 0;border-bottom:1px solid var(--page);font-size:.94rem;display:flex;justify-content:space-between;gap:12px}
+  .ground li:last-child{border-bottom:0}
+  .ground li b{font-weight:700;white-space:nowrap}
+  .ground li.ours{color:var(--coral-d);font-weight:700}
+  .fcta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:var(--cream);border-radius:12px;padding:14px 18px}
+  .fcta span{font-weight:700}
+
+  .book-final{background:radial-gradient(800px 400px at 50% -30%,rgba(240,87,75,.4),transparent 60%),var(--night);color:#fff;text-align:center}
+  .book-final .wrap{max-width:640px}.book-final h2{font-size:2.3rem;color:#fff}.book-final .sub{color:#cabfe4}.book-final .eyebrow{color:var(--gold)}
+  footer{background:#0f0a20;color:#9488b5;padding:42px 0;font-size:.88rem}
+  footer .wrap{max-width:1160px}footer .logo{margin-bottom:12px}footer a{color:#d6cdea}
+  footer .fine{margin-top:8px;color:#6d6190;font-size:.82rem}
+
+  @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}nav.links{display:none}.hero h1{font-size:2.1rem}}
+</style>
+
+
+<header class="bar"><div class="wrap">
+  <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
+  <nav class="links">
+    <a href="/">Home</a>
+    <a href="#arrivals">Arrivals</a>
+    <a href="#departures">Departures</a>
+    <a href="/cruise">Cruise</a>
+  </nav>
+  <a href="#book" class="btn coral">Book a transfer</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">Kerikeri Airport (KKE) · Bay of Islands</p>
+  <h1>Every flight in and out of Kerikeri.</h1>
+  <p class="lead">All Air New Zealand services between Auckland and Kerikeri / Bay of Islands, with times, aircraft, and how to get from the airport to Paihia, Russell and Kerikeri town.</p>
+  <p class="updated">Updated twice daily · Saturday 2 January</p>
+</div></section>
+
+<!-- ARRIVALS -->
+<section id="arrivals" class="band"><div class="wrap">
+  <h2 class="grp">Arrivals into Kerikeri</h2>
+  <p class="grpsub">Flights from Auckland (AKL) to Kerikeri / Bay of Islands (KKE).</p>
+
+  <article class="fl">
+    <h3>NZ5276 — Auckland to Kerikeri</h3>
+    <div class="route">AKL → KKE · Air New Zealand · daily</div>
+    <p class="lead">Air New Zealand flight NZ5276 operates daily from Auckland (AKL) to Kerikeri / Bay of Islands (KKE), arriving around 12:20 after an 11:30 departure — about a 50-minute flight on a Dash 8-300 turboprop.</p>
+    <div class="facts">
+      <div class="f"><span>Arrives</span><b>12:20</b></div>
+      <div class="f"><span>Flight time</span><b>~50 min</b></div>
+      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
+      <div class="f"><span>Codeshare</span><b>SQ4390</b></div>
+    </div>
+    <div class="ground">
+      <h4>Getting from Kerikeri Airport</h4>
+      <ul>
+        <li class="ours"><span>Private transfer — we meet NZ5276, tracked live</span><b>Fixed price</b></li>
+        <li><span>To Kerikeri town</span><b>~10 min</b></li>
+        <li><span>To Paihia &amp; Waitangi</span><b>~25 min</b></li>
+        <li><span>To Russell (via Opua ferry)</span><b>~25 min</b></li>
+        <li><span>Shuttle / taxi at KKE</span><b>Limited</b></li>
+      </ul>
+    </div>
+    <div class="fcta"><span>Landing on NZ5276?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+  </article>
+
+  <article class="fl">
+    <h3>NZ5444 — Auckland to Kerikeri</h3>
+    <div class="route">AKL → KKE · Air New Zealand · daily</div>
+    <p class="lead">Air New Zealand flight NZ5444 operates daily from Auckland (AKL) to Kerikeri (KKE), arriving around 13:15 on a Dash 8-300 — about a 50-minute flight.</p>
+    <div class="facts">
+      <div class="f"><span>Arrives</span><b>13:15</b></div>
+      <div class="f"><span>Flight time</span><b>~50 min</b></div>
+      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
+      <div class="f"><span>From</span><b>Auckland</b></div>
+    </div>
+    <div class="ground">
+      <h4>Getting from Kerikeri Airport</h4>
+      <ul>
+        <li class="ours"><span>Private transfer — we meet NZ5444, tracked live</span><b>Fixed price</b></li>
+        <li><span>To Kerikeri town</span><b>~10 min</b></li>
+        <li><span>To Paihia &amp; Waitangi</span><b>~25 min</b></li>
+        <li><span>To Russell (via Opua ferry)</span><b>~25 min</b></li>
+      </ul>
+    </div>
+    <div class="fcta"><span>Landing on NZ5444?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+  </article>
+
+  <article class="fl">
+    <h3>NZ5268 — Auckland to Kerikeri</h3>
+    <div class="route">AKL → KKE · Air New Zealand · daily</div>
+    <p class="lead">Air New Zealand flight NZ5268 operates daily from Auckland (AKL) to Kerikeri (KKE), arriving around 14:35 on a Dash 8-300 — about a 50-minute flight.</p>
+    <div class="facts">
+      <div class="f"><span>Arrives</span><b>14:35</b></div>
+      <div class="f"><span>Flight time</span><b>~50 min</b></div>
+      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
+      <div class="f"><span>From</span><b>Auckland</b></div>
+    </div>
+    <div class="ground">
+      <h4>Getting from Kerikeri Airport</h4>
+      <ul>
+        <li class="ours"><span>Private transfer — we meet NZ5268, tracked live</span><b>Fixed price</b></li>
+        <li><span>To Kerikeri town</span><b>~10 min</b></li>
+        <li><span>To Paihia &amp; Waitangi</span><b>~25 min</b></li>
+        <li><span>To Russell (via Opua ferry)</span><b>~25 min</b></li>
+      </ul>
+    </div>
+    <div class="fcta"><span>Landing on NZ5268?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+  </article>
+
+  <article class="fl">
+    <h3>NZ5270 — Auckland to Kerikeri</h3>
+    <div class="route">AKL → KKE · Air New Zealand · daily</div>
+    <p class="lead">Air New Zealand flight NZ5270 operates daily from Auckland (AKL) to Kerikeri (KKE), arriving around 17:05 on a Dash 8-300 — the last inbound service of the day, about a 50-minute flight.</p>
+    <div class="facts">
+      <div class="f"><span>Arrives</span><b>17:05</b></div>
+      <div class="f"><span>Flight time</span><b>~50 min</b></div>
+      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
+      <div class="f"><span>From</span><b>Auckland</b></div>
+    </div>
+    <div class="ground">
+      <h4>Getting from Kerikeri Airport</h4>
+      <ul>
+        <li class="ours"><span>Private transfer — we meet NZ5270, tracked live</span><b>Fixed price</b></li>
+        <li><span>To Kerikeri town</span><b>~10 min</b></li>
+        <li><span>To Paihia &amp; Waitangi</span><b>~25 min</b></li>
+        <li><span>To Russell (via Opua ferry)</span><b>~25 min</b></li>
+      </ul>
+    </div>
+    <div class="fcta"><span>Landing on NZ5270?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+  </article>
+</div></section>
+
+<!-- DEPARTURES -->
+<section id="departures"><div class="wrap">
+  <h2 class="grp">Departures from Kerikeri</h2>
+  <p class="grpsub">Flights from Kerikeri (KKE) to Auckland (AKL) — book a transfer to the airport in good time.</p>
+
+  <article class="fl">
+    <h3>NZ5267 — Kerikeri to Auckland</h3>
+    <div class="route">KKE → AKL · Air New Zealand · daily</div>
+    <p class="lead">Air New Zealand flight NZ5267 departs Kerikeri (KKE) for Auckland (AKL) around 09:55 on a Dash 8-300 — the first service out each day. We recommend an airport pickup about 40 minutes before departure.</p>
+    <div class="facts">
+      <div class="f"><span>Departs</span><b>09:55</b></div>
+      <div class="f"><span>Flight time</span><b>~50 min</b></div>
+      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
+      <div class="f"><span>To</span><b>Auckland</b></div>
+    </div>
+    <div class="ground">
+      <h4>Transfer to the airport</h4>
+      <ul>
+        <li class="ours"><span>Private transfer — timed to NZ5267</span><b>Fixed price</b></li>
+        <li><span>From Paihia</span><b>~25 min</b></li>
+        <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
+      </ul>
+    </div>
+    <div class="fcta"><span>Flying out on NZ5267?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+  </article>
+
+  <article class="fl">
+    <h3>NZ5273 — Kerikeri to Auckland</h3>
+    <div class="route">KKE → AKL · Air New Zealand · daily</div>
+    <p class="lead">Air New Zealand flight NZ5273 departs Kerikeri (KKE) for Auckland (AKL) around 12:50 on a Dash 8-300 — about a 50-minute flight.</p>
+    <div class="facts">
+      <div class="f"><span>Departs</span><b>12:50</b></div>
+      <div class="f"><span>Flight time</span><b>~50 min</b></div>
+      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
+      <div class="f"><span>To</span><b>Auckland</b></div>
+    </div>
+    <div class="ground">
+      <h4>Transfer to the airport</h4>
+      <ul>
+        <li class="ours"><span>Private transfer — timed to NZ5273</span><b>Fixed price</b></li>
+        <li><span>From Paihia</span><b>~25 min</b></li>
+        <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
+      </ul>
+    </div>
+    <div class="fcta"><span>Flying out on NZ5273?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+  </article>
+
+  <article class="fl">
+    <h3>NZ5443 — Kerikeri to Auckland</h3>
+    <div class="route">KKE → AKL · Air New Zealand · daily</div>
+    <p class="lead">Air New Zealand flight NZ5443 departs Kerikeri (KKE) for Auckland (AKL) around 13:50 on a Dash 8-300 — about a 50-minute flight.</p>
+    <div class="facts">
+      <div class="f"><span>Departs</span><b>13:50</b></div>
+      <div class="f"><span>Flight time</span><b>~50 min</b></div>
+      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
+      <div class="f"><span>To</span><b>Auckland</b></div>
+    </div>
+    <div class="ground">
+      <h4>Transfer to the airport</h4>
+      <ul>
+        <li class="ours"><span>Private transfer — timed to NZ5443</span><b>Fixed price</b></li>
+        <li><span>From Paihia</span><b>~25 min</b></li>
+        <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
+      </ul>
+    </div>
+    <div class="fcta"><span>Flying out on NZ5443?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+  </article>
+
+  <article class="fl">
+    <h3>NZ5269 — Kerikeri to Auckland</h3>
+    <div class="route">KKE → AKL · Air New Zealand · daily</div>
+    <p class="lead">Air New Zealand flight NZ5269 departs Kerikeri (KKE) for Auckland (AKL) around 15:10 on a Dash 8-300 — about a 50-minute flight.</p>
+    <div class="facts">
+      <div class="f"><span>Departs</span><b>15:10</b></div>
+      <div class="f"><span>Flight time</span><b>~50 min</b></div>
+      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
+      <div class="f"><span>To</span><b>Auckland</b></div>
+    </div>
+    <div class="ground">
+      <h4>Transfer to the airport</h4>
+      <ul>
+        <li class="ours"><span>Private transfer — timed to NZ5269</span><b>Fixed price</b></li>
+        <li><span>From Paihia</span><b>~25 min</b></li>
+        <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
+      </ul>
+    </div>
+    <div class="fcta"><span>Flying out on NZ5269?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+  </article>
+</div></section>
+
+<section id="book" class="book-final"><div class="wrap">
+  <p class="eyebrow">Fixed price · live tracked</p>
+  <h2>Book a Kerikeri airport transfer.</h2>
+  <p class="sub" style="margin:12px 0 28px">Pick your flight and we'll handle the rest — met at arrivals, straight to your door.</p>
+  <a href="#" class="btn grad" style="padding:16px 38px;font-size:1.02rem">Get my fixed price</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
+  <p><a href="/">← Back to home</a></p>
+  <p>Private airport, ferry, cruise and intercity transfers across the Bay of Islands — Kerikeri, Paihia, Waitangi and Russell.</p>
+  <p class="fine">Flight times indicative and updated twice daily · Part of the Multi-City Transfers network</p>
+</div></footer>
+
+
+</Base>

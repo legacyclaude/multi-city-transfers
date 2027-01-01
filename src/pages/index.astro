@@ -1,0 +1,404 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title='Kerikeri & Bay of Islands Airport Transfers'>
+<style is:global>
+  :root{
+    --night:#16102b; --night-2:#1f1640; --panel:#241a47; --panel-2:#2c2154;
+    --ink:#1c1630; --ink-soft:#5f5873; --page:#f4f0ea; --surface:#fff;
+    --coral:#f0574b; --coral-d:#d23a2e; --gold:#f5a524; --mint:#28d3a7;
+    --line:#ebe4d8; --line-n:#3a2d63; --cream:#efe7da;
+    --sans:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    --grad:linear-gradient(100deg,#f0574b,#f5a524);
+    --shadow:0 2px 4px rgba(20,16,40,.05),0 16px 44px rgba(20,16,40,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--page);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-weight:800;letter-spacing:-.025em;line-height:1.07;margin:0}
+  a{color:var(--coral-d);text-decoration:none}a:hover{opacity:.75}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin:0 0 16px;color:var(--coral)}
+  .btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font-size:.9rem;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,16,40,.22);color:#fff}
+  .btn.grad{background:var(--grad);color:#2a1600}
+  .btn.coral{background:var(--coral)}.btn.coral:hover{background:var(--coral-d)}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+
+  /* nav */
+  header.bar{position:absolute;top:0;left:0;right:0;z-index:40}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:-.03em;font-size:1.2rem}
+  .logo .dot{width:11px;height:11px;border-radius:50%;background:var(--grad)}
+  nav.links a{margin-left:26px;font-size:.88rem;color:#bdb3d8;font-weight:600}
+  nav.links a:hover{color:#fff;opacity:1}
+
+  /* HERO = THE BOARD */
+  .hero{background:radial-gradient(1100px 600px at 80% -5%,rgba(240,87,75,.4),transparent 55%),
+        radial-gradient(800px 500px at 0% 100%,rgba(245,165,36,.18),transparent 55%),var(--night);
+        color:#fff;padding:120px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:end}
+  .hero h1{font-size:3.4rem;max-width:12ch;margin:0 0 20px}
+  .hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p.lead{font-size:1.15rem;color:#cabfe4;max-width:44ch;margin:0 0 26px}
+  .hero .cta{display:flex;gap:13px;flex-wrap:wrap}
+  .live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#9fe8cf;margin-bottom:20px}
+  .live .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(40,211,167,.6);animation:p 2s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(40,211,167,.5)}70%{box-shadow:0 0 0 9px rgba(40,211,167,0)}100%{box-shadow:0 0 0 0 rgba(40,211,167,0)}}
+
+  /* split-flap board */
+  .board{background:rgba(9,6,20,.6);border:1px solid var(--line-n);border-radius:18px;padding:10px;backdrop-filter:blur(6px)}
+  .board .bhead{display:flex;gap:6px;padding:8px 10px 12px}
+  .tab{flex:1;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#9d93c0;background:transparent;border:0;padding:9px;border-radius:9px;cursor:pointer;font-weight:600}
+  .tab.on{background:var(--panel);color:#fff}
+  .brow{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:11px 14px;border-radius:10px;cursor:pointer;transition:background .12s}
+  .brow:hover{background:var(--panel)}
+  .brow.sel{background:var(--panel-2);outline:1px solid var(--coral)}
+  .flip{font-family:var(--mono);font-weight:700;font-size:1.05rem;color:#ffd9a0;background:#0c0820;padding:5px 9px;border-radius:5px;letter-spacing:.06em;box-shadow:inset 0 -1px 0 rgba(0,0,0,.5)}
+  .brow .dest{font-size:.9rem;color:#cfc6e6}
+  .brow .tm{font-family:var(--mono);font-weight:700;color:#fff}
+  .brow .st{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#7fe3c3}
+  .tabpane{display:none}.tabpane.on{display:block}
+
+  section{padding:72px 0}
+  .sechead{max-width:58ch;margin-bottom:38px}
+  section h2{font-size:2.1rem;margin:0 0 10px}
+  section .sub{color:var(--ink-soft);font-size:1.05rem;margin:0}
+  .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* BOARDING PASS builder */
+  .passwrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+  .pass{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+  .pass .stub{background:var(--night);color:#fff;padding:22px 26px;display:flex;justify-content:space-between;align-items:center}
+  .pass .stub .rte{font-family:var(--mono);font-weight:700;font-size:1.3rem;letter-spacing:.04em}
+  .pass .stub .rte b{color:var(--gold)}
+  .pass .stub .fno{font-family:var(--mono);font-size:.8rem;color:#bdb3d8;text-align:right}
+  .pass .body{padding:24px 26px}
+  .pass .legs{position:relative;padding-left:26px}
+  .pass .legs::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--line) 0 5px,transparent 5px 10px)}
+  .leg{position:relative;padding:8px 0}
+  .leg::before{content:"";position:absolute;left:-26px;top:13px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--coral)}
+  .leg.gold::before{border-color:var(--gold)}
+  .leg.mint::before{border-color:var(--mint)}
+  .leg b{font-size:.96rem}.leg span{display:block;font-size:.84rem;color:var(--ink-soft)}
+  .perf{border-top:2px dashed var(--line);margin:18px -26px 0;padding:18px 26px 0;display:flex;justify-content:space-between;align-items:center}
+  .perf .from{font-size:.72rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em}
+  .perf .price{font-size:1.5rem;font-weight:800}
+  .barcode{height:38px;width:120px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px);opacity:.85;margin-top:14px;border-radius:2px}
+
+  /* journey timeline horizontal */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+  .step{position:relative;padding:0 22px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:.8rem;color:var(--coral);font-weight:700}
+  .step::after{content:"";position:absolute;top:34px;left:calc(-50% + 20px);right:calc(50% + 20px);height:2px;background:var(--line)}
+  .step:first-child::after{display:none}
+  .step .dotc{width:16px;height:16px;border-radius:50%;background:var(--grad);margin:10px 0 16px}
+  .step h4{font-size:1.1rem;margin:0 0 6px}
+  .step p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+  /* asymmetric split */
+  .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+  .routes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .route{background:var(--surface);padding:22px}
+  .route .t{font-weight:800;font-size:1.8rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .route .to{font-weight:700;font-size:.95rem}.route .m{font-size:.82rem;color:var(--ink-soft)}
+
+  /* modes inline */
+  .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .mode{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .mode h4{font-size:1rem;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--page)}
+  .mode .row{display:flex;justify-content:space-between;font-size:.86rem;padding:5px 0}
+  .mode .row span{color:var(--ink-soft)}.mode .row b{font-family:var(--mono);font-weight:700}
+
+  /* horizontal scroll lodges */
+  .scroller{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 16px;scroll-snap-type:x mandatory}
+  .lodge{scroll-snap-align:start;flex:0 0 300px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .lodge .tagrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-d);margin-bottom:10px}
+  .lodge h4{font-size:1.2rem;margin:0 0 6px}
+  .lodge p{font-size:.9rem;color:var(--ink-soft);margin:0 0 16px}
+  .lodge .foot{margin-top:auto;display:flex;gap:16px;font-size:.84rem;font-weight:700;padding-top:12px;border-top:1px solid var(--page)}
+
+  /* stay directory */
+  .staydir{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .town{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+  .town .thead{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;margin-bottom:12px;border-bottom:2px solid var(--page)}
+  .town .thead h4{font-size:1.2rem}
+  .town .thead span{font-family:var(--mono);font-size:.72rem;color:var(--coral-d);letter-spacing:.04em}
+  .town ul{list-style:none;margin:0;padding:0}
+  .town li{padding:7px 0;font-size:.94rem;border-bottom:1px solid var(--page)}
+  .town li:last-child{border-bottom:0}
+  .town li a{color:var(--ink);font-weight:600}.town li a:hover{color:var(--coral-d)}
+  .staycta{margin-top:22px;background:var(--cream);border-radius:14px;padding:18px 22px;font-size:.96rem;color:var(--ink-soft);display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .staycta b{color:var(--ink)}
+
+  /* do grid */
+  .dogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .do{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+  .do h4{font-size:1.12rem;margin:0 0 4px}
+  .do .meta{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+  .do p{font-size:.9rem;color:var(--ink-soft);margin:0 0 14px}
+  .do a{font-weight:700;font-size:.85rem}
+
+  /* why dark band */
+  .why{background:var(--night);color:#fff}
+  .why h2{color:#fff}.why .sub{color:#bdb3d8}.why .eyebrow{color:var(--gold)}
+  .whygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .w{border-top:2px solid;border-image:var(--grad) 1;padding-top:18px}
+  .w .n{font-family:var(--mono);color:var(--gold);font-weight:700;font-size:.9rem}
+  .w h4{color:#fff;font-size:1.15rem;margin:8px 0 6px}
+  .w p{color:#bdb3d8;font-size:.92rem;margin:0}
+
+  /* chips */
+  .chips{display:flex;gap:12px;flex-wrap:wrap}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:.92rem;box-shadow:var(--shadow)}
+  .chip b{font-weight:800;color:var(--coral-d)}
+
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 22px;margin-bottom:12px;box-shadow:var(--shadow)}
+  summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:17px 36px 17px 0;list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:2px;top:14px;color:var(--coral);font-size:1.4rem;font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 18px;color:var(--ink-soft);font-size:.94rem;max-width:72ch}
+
+  .book-final{background:radial-gradient(800px 400px at 50% -30%,rgba(240,87,75,.4),transparent 60%),var(--night);color:#fff;text-align:center}
+  .book-final .wrap{max-width:640px}.book-final h2{font-size:2.5rem;color:#fff}.book-final .sub{color:#cabfe4}.book-final .eyebrow{color:var(--gold)}
+
+  footer{background:#0f0a20;color:#9488b5;padding:42px 0;font-size:.88rem}
+  footer .logo{margin-bottom:12px}footer a{color:#d6cdea}
+  footer .fine{margin-top:8px;color:#6d6190;font-size:.82rem}
+
+  @media(max-width:880px){
+    .hero-grid,.passwrap,.split{grid-template-columns:1fr;gap:30px}
+    .steps,.modes,.dogrid,.whygrid,.routes,.staydir{grid-template-columns:1fr 1fr}
+    .step::after{display:none}
+    nav.links{display:none}.hero h1{font-size:2.3rem}
+  }
+</style>
+
+
+<header class="bar"><div class="wrap">
+  <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
+  <nav class="links">
+    <a href="#pass">Your transfer</a>
+    <a href="/flights">All flights</a>
+    <a href="#getting">Getting there</a>
+    <a href="#stay">Stay</a>
+    <a href="#do">Do</a>
+    <a href="/cruise">Cruise</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a href="#book" class="btn coral">Book now</a>
+</div></header>
+
+<!-- HERO: LIVE BOARD -->
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="live"><span class="pulse"></span>Live · Kerikeri Airport (KKE)</div>
+      <h1>Pick your flight. We'll <span class="hl">be there</span>.</h1>
+      <p class="lead">Tap an arrival and we build your transfer — tracked live, met at the door, straight to Paihia, Russell or your lodge.</p>
+      <div class="cta">
+        <a href="#book" class="btn grad">Get a fixed price</a>
+        <a href="#pass" class="btn ghost">See how it works</a>
+      </div>
+    </div>
+    <div class="board" id="board">
+      <div class="bhead">
+        <button class="tab on" data-tab="arr">Arrivals</button>
+        <button class="tab" data-tab="dep">Departures</button>
+      </div>
+      <div class="tabpane on" id="arr">
+        <div class="brow sel" data-fl="NZ5276" data-tm="12:20"><span class="flip">NZ5276</span><span class="dest">from Auckland · Dash 8-300</span><span class="tm">12:20</span><span class="st">On time</span></div>
+        <div class="brow" data-fl="NZ5444" data-tm="13:15"><span class="flip">NZ5444</span><span class="dest">from Auckland · Dash 8-300</span><span class="tm">13:15</span><span class="st">Scheduled</span></div>
+        <div class="brow" data-fl="NZ5268" data-tm="14:35"><span class="flip">NZ5268</span><span class="dest">from Auckland · Dash 8-300</span><span class="tm">14:35</span><span class="st">Scheduled</span></div>
+        <div class="brow" data-fl="NZ5270" data-tm="17:05"><span class="flip">NZ5270</span><span class="dest">from Auckland · Dash 8-300</span><span class="tm">17:05</span><span class="st">Scheduled</span></div>
+      </div>
+      <div class="tabpane" id="dep">
+        <div class="brow" data-fl="NZ5267" data-tm="09:55"><span class="flip">NZ5267</span><span class="dest">to Auckland · Dash 8-300</span><span class="tm">09:55</span><span class="st">Scheduled</span></div>
+        <div class="brow" data-fl="NZ5273" data-tm="12:50"><span class="flip">NZ5273</span><span class="dest">to Auckland · Dash 8-300</span><span class="tm">12:50</span><span class="st">Scheduled</span></div>
+        <div class="brow" data-fl="NZ5443" data-tm="13:50"><span class="flip">NZ5443</span><span class="dest">to Auckland · Dash 8-300</span><span class="tm">13:50</span><span class="st">Scheduled</span></div>
+        <div class="brow" data-fl="NZ5269" data-tm="15:10"><span class="flip">NZ5269</span><span class="dest">to Auckland · Dash 8-300</span><span class="tm">15:10</span><span class="st">Scheduled</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- BOARDING PASS BUILDER -->
+<section id="pass"><div class="wrap">
+  <div class="passwrap">
+    <div>
+      <p class="eyebrow">Your journey</p>
+      <h2>One flight, one boarding pass for the ground.</h2>
+      <p class="sub" style="margin-top:12px">Choose a flight on the board and we assemble the whole ground leg — the drive, the ferry if you need it, and a fixed price to your door. No two flights, no guesswork.</p>
+      <p style="margin-top:20px"><a href="#book" class="btn coral">Book the selected flight</a></p>
+    </div>
+    <div class="pass">
+      <div class="stub">
+        <div class="rte">AKL <b>→</b> KKE</div>
+        <div class="fno"><span id="p-fl">NZ5276</span><br>arr <span id="p-tm">12:20</span> · Dash 8-300</div>
+      </div>
+      <div class="body">
+        <div class="legs">
+          <div class="leg"><b>Land at Kerikeri</b><span>Flight <span id="p-fl2">NZ5276</span> tracked live — we know when you're down</span></div>
+          <div class="leg gold"><b>Met at arrivals</b><span>Name board, hand with the bags, straight to the car</span></div>
+          <div class="leg mint"><b>To your door</b><span>Paihia ~25 min · Russell via Opua ferry · Kerikeri town ~10 min</span></div>
+        </div>
+        <div class="perf">
+          <div>
+            <div class="from">Fixed price from</div>
+            <div class="price">$95 <span style="font-size:.8rem;font-weight:600;color:var(--ink-soft)">Paihia, 1–3 pax</span></div>
+          </div>
+          <a href="#book" class="btn grad">Book →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- JOURNEY STEPS -->
+<section class="band"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">How it runs</p><h2>Gate to door, handled.</h2></div>
+  <div class="steps">
+    <div class="step"><div class="dotc"></div><h4>You book a flight</h4><p>Flight number and drop-off. Fixed price back in seconds.</p></div>
+    <div class="step"><div class="dotc"></div><h4>We track it</h4><p>Early or late, the pickup re-times itself. No calls.</p></div>
+    <div class="step"><div class="dotc"></div><h4>We meet you</h4><p>Driver waiting at arrivals with a name board.</p></div>
+    <div class="step"><div class="dotc"></div><h4>Straight to your door</h4><p>Paihia, Russell, your lodge — ferry leg included.</p></div>
+  </div>
+</div></section>
+
+<!-- GETTING THERE (split) -->
+<section id="getting"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">Drive times</p>
+      <h2>From KKE to the bay.</h2>
+      <p class="sub" style="margin-top:12px">Door-to-door by private transfer from the terminal.</p>
+    </div>
+    <div class="routes">
+      <div class="route"><div class="to">Kerikeri town</div><div class="t">10 min</div><div class="m">9 km · direct</div></div>
+      <div class="route"><div class="to">Paihia &amp; Waitangi</div><div class="t">25 min</div><div class="m">Treaty Grounds</div></div>
+      <div class="route"><div class="to">Russell</div><div class="t">25 min</div><div class="m">via Opua ferry</div></div>
+      <div class="route"><div class="to">Kauri Cliffs</div><div class="t">40 min</div><div class="m">Matauri Bay</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- MODES -->
+<section class="band"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Onward connections</p><h2>Ferries &amp; coaches</h2><p class="sub">No passenger rail this far north — the bay moves by water and road.</p></div>
+  <div class="modes" style="grid-template-columns:repeat(3,1fr)">
+    <div class="mode"><h4>Paihia ⇄ Russell ferry</h4><div class="row"><span>First</span><b>7:20a</b></div><div class="row"><span>Every</span><b>hourly</b></div><div class="row"><span>Last</span><b>10:30p</b></div><div class="row"><span>Crossing</span><b>~15m</b></div></div>
+    <div class="mode"><h4>Opua ⇄ Okiato car ferry</h4><div class="row"><span>First</span><b>6:10a</b></div><div class="row"><span>Every</span><b>~10m</b></div><div class="row"><span>Last</span><b>10:00p</b></div><div class="row"><span>Use</span><b>to Russell</b></div></div>
+    <div class="mode"><h4>Coach arrivals</h4><div class="row"><span>InterCity</span><b>AKL↔Paihia</b></div><div class="row"><span>We meet</span><b>Paihia stop</b></div></div>
+  </div>
+  <div class="staycta" style="margin-top:20px">Arriving on a cruise ship? The bay is a tender port at Waitangi Wharf. <a href="/cruise" class="btn coral" style="margin-left:8px">Cruise arrivals →</a></div>
+</div></section>
+
+<!-- STAY (directory) -->
+<section id="stay"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Where you're staying</p><h2>We serve every bed in the bay.</h2><p class="sub">Pick your town — or just enter your address at booking and we'll quote the door.</p></div>
+  <div class="staydir">
+    <div class="town">
+      <div class="thead"><h4>Kerikeri</h4><span>~10 min · 32 stays</span></div>
+      <ul><li><a href="#">Kauri Cliffs</a></li><li><a href="#">Kerikeri boutique lodges</a></li><li><a href="#">Town hotels &amp; motels</a></li></ul>
+    </div>
+    <div class="town">
+      <div class="thead"><h4>Paihia &amp; Waitangi</h4><span>~25 min · 41 stays</span></div>
+      <ul><li><a href="#">Copthorne Bay of Islands</a></li><li><a href="#">Paihia waterfront hotels</a></li><li><a href="#">Waitangi resorts</a></li></ul>
+    </div>
+    <div class="town">
+      <div class="thead"><h4>Russell &amp; Opua</h4><span>via ferry · 14 stays</span></div>
+      <ul><li><a href="#">Eagles Nest</a></li><li><a href="#">The Duke of Marlborough</a></li><li><a href="#">Russell boutique &amp; B&amp;Bs</a></li></ul>
+    </div>
+  </div>
+  <div class="staycta">Staying somewhere not listed? <b>Add your address when you book</b> — we quote any door in the bay. <a href="#book" class="btn coral" style="margin-left:8px">Book now →</a></div>
+</div></section>
+
+<!-- DO -->
+<section id="do" class="band"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Around the bay</p><h2>Worth your time while you're here.</h2><p class="sub">Places that might pull you out once you've landed — and we'll get you to any of them.</p></div>
+  <div class="dogrid">
+    <div class="do"><h4>Waitangi Treaty Grounds</h4><div class="meta">Waitangi · ~20 min</div><p>NZ's founding site, beside the cruise wharf.</p><a href="#book">Get there →</a></div>
+    <div class="do"><h4>Hole in the Rock cruise</h4><div class="meta">Departs Paihia</div><p>Dolphins and the Hole in the Rock. We can time pickup to the boat.</p><a href="#book">Get there →</a></div>
+    <div class="do"><h4>Stone Store &amp; Kemp House</h4><div class="meta">Kerikeri Basin · ~12 min</div><p>The country's oldest buildings, minutes away.</p><a href="#book">Get there →</a></div>
+    <div class="do"><h4>Kauri Cliffs golf</h4><div class="meta">Matauri Bay · ~40 min</div><p>A world-top course. Clubs covered.</p><a href="#book">Get there →</a></div>
+    <div class="do"><h4>Russell (Kororāreka)</h4><div class="meta">By ferry · ~25 min</div><p>Historic village, lodges and waterfront dining.</p><a href="#book">Get there →</a></div>
+    <div class="do"><h4>Haruru Falls</h4><div class="meta">~5 km from Paihia</div><p>Horseshoe falls and the mangrove boardwalk.</p><a href="#book">Get there →</a></div>
+  </div>
+</div></section>
+
+<!-- INTERCITY -->
+<section id="intercity"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Beyond the bay</p><h2>Intercity transfers.</h2></div>
+  <div class="chips">
+    <div class="chip">Kerikeri → <b>Auckland</b> · ~3 hr 20</div>
+    <div class="chip">Kerikeri → <b>Whangārei</b> · ~1 hr 20</div>
+    <div class="chip">Paihia → <b>Auckland Airport</b></div>
+    <div class="chip">Bay of Islands → <b>Cape Reinga</b></div>
+  </div>
+</div></section>
+
+<!-- WHY -->
+<section class="why"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Why book with us</p><h2>What a shuttle or taxi rank can't do.</h2></div>
+  <div class="whygrid">
+    <div class="w"><div class="n">01</div><h4>Live flight tracking</h4><p>We watch your flight from the gate. Early or late, the pickup re-times itself.</p></div>
+    <div class="w"><div class="n">02</div><h4>Driver messaging</h4><p>Your driver's name, photo, live location and a direct line, the moment you land.</p></div>
+    <div class="w"><div class="n">03</div><h4>No charge for delays</h4><p>If the flight runs late, the driver has already adjusted. The wait is on us.</p></div>
+    <div class="w"><div class="n">04</div><h4>Groups &amp; luggage</h4><p>Golf clubs, dive gear, families — vehicles sized to the booking.</p></div>
+    <div class="w"><div class="n">05</div><h4>Met at arrivals</h4><p>A name board inside the terminal, and a hand with the bags.</p></div>
+    <div class="w"><div class="n">06</div><h4>Fixed price</h4><p>Quoted door-to-door before you book. No meters, no surge.</p></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Good to know</p><h2>Kerikeri transfer questions.</h2><p class="sub">Answered, and marked up for search.</p></div>
+  <details open><summary>How do I book a private transfer from Kerikeri Airport to Paihia?</summary><p>Enter your flight number and drop-off, and we confirm a fixed price and a driver. We track the flight and meet you at arrivals.</p></details>
+  <details><summary>How much is a transfer from Kerikeri Airport to Paihia or Russell?</summary><p>A fixed door-to-door price is quoted at booking, based on vehicle size and destination — Paihia direct, or Russell via the Opua ferry.</p></details>
+  <details><summary>Will my driver wait if NZ5276 is late?</summary><p>Yes. We track NZ5276 live and re-time the pickup automatically. Waiting for a delayed flight is free.</p></details>
+  <details><summary>Can you take me on to Russell?</summary><p>Yes — by the Opua car ferry (about every ten minutes) or the Paihia passenger ferry. We handle the connection end to end.</p></details>
+  <details><summary>Is there a shuttle or taxi at Kerikeri Airport?</summary><p>Kerikeri is a small airport with limited rank cover. A pre-booked transfer guarantees a vehicle is there when you land.</p></details>
+</div></section>
+
+<!-- BOOK -->
+<section id="book" class="book-final"><div class="wrap">
+  <p class="eyebrow">Fixed price · live tracked</p>
+  <h2>Book your Bay of Islands transfer.</h2>
+  <p class="sub" style="margin:12px 0 28px">Flight number in, destination out, price back. We take it from there.</p>
+  <a href="#" class="btn grad" style="padding:16px 38px;font-size:1.02rem">Get my fixed price</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
+  <p>Private airport, ferry, cruise and intercity transfers across the Bay of Islands — Kerikeri, Paihia, Waitangi and Russell.</p>
+  <p class="fine">Part of the Multi-City Transfers network · Accommodation via MICE · Attractions via Cruisey</p>
+</div></footer>
+
+<script>
+(function(){
+  // tab switching
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+      document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('on'));
+      t.classList.add('on');
+      document.getElementById(t.dataset.tab).classList.add('on');
+    });
+  });
+  // board row -> boarding pass
+  function sel(row){
+    document.querySelectorAll('.brow').forEach(x=>x.classList.remove('sel'));
+    row.classList.add('sel');
+    var fl=row.dataset.fl, tm=row.dataset.tm;
+    var a=document.getElementById('p-fl'), b=document.getElementById('p-tm'), c=document.getElementById('p-fl2');
+    if(a)a.textContent=fl; if(b)b.textContent=tm; if(c)c.textContent=fl;
+  }
+  document.querySelectorAll('.brow').forEach(function(r){
+    r.addEventListener('click',function(){sel(r);});
+  });
+})();
+</script>
+
+</Base>
