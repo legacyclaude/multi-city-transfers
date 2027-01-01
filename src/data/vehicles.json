@@ -25,5 +25,25 @@
     "carryon": 10,
     "image": "/vehicles/van.jpg",
     "best": "Large groups & tours"
+  },
+  {
+    "name": "Mercedes V-Class",
+    "example": "Premium people mover",
+    "passengers": "3–4",
+    "suitcases": 4,
+    "carryon": 4,
+    "image": "/vehicles/merc-v.jpg",
+    "best": "Premium small-group travel",
+    "badge": "Subject to availability"
+  },
+  {
+    "name": "Mercedes Sprinter",
+    "example": "Premium van",
+    "passengers": "5–10",
+    "suitcases": 10,
+    "carryon": 10,
+    "image": "/vehicles/merc-sprinter.jpg",
+    "best": "Premium large-group travel",
+    "badge": "Subject to availability"
   }
 ]
