@@ -26,5 +26,43 @@
     { "fl": "NZ5273", "time": "12:50", "aircraft": "Dash 8-300" },
     { "fl": "NZ5443", "time": "13:50", "aircraft": "Dash 8-300" },
     { "fl": "NZ5269", "time": "15:10", "aircraft": "Dash 8-300" }
+  ],
+  "accommodation": {
+    "Kerikeri": [
+      { "name": "Wharepuke", "url": "https://www.wharepuke.co.nz", "mice": "https://mice.co.nz/property/6a6f1699beb4cd48a09bf416" },
+      { "name": "Kerikeri Park Lodge", "url": "https://www.kerikeriparklodge.com", "mice": "https://mice.co.nz/property/6a6f1699beb4cd48a09bf415" },
+      { "name": "Kerikeri Homestead Motel & Apartments", "url": "https://kerikerihomesteadmotel.co.nz", "mice": "https://mice.co.nz/property/6a6f1699beb4cd48a09bf414" },
+      { "name": "Colonial House Motel", "url": "https://colonialhousemotel.co.nz", "mice": "https://mice.co.nz/property/6a6f1699beb4cd48a09bf413" },
+      { "name": "Woodlands Motel", "url": "https://www.woodlandskerikeri.co.nz", "mice": "https://mice.co.nz/property/6a6f1699beb4cd48a09bf412" }
+    ],
+    "Paihia & Waitangi": [
+      { "name": "Copthorne Hotel & Resort Bay of Islands", "url": "https://www.millenniumhotels.com/en/bay-of-islands/copthorne-hotel-and-resort-bay-of-islands/", "mice": "https://mice.co.nz/property/6a57207c4ea0663b86606ec5" },
+      { "name": "Paihia Beach Resort & Spa", "url": "https://www.paihiabeach.co.nz", "mice": "https://mice.co.nz/property/6a6096836b1a83f5b2a60e2c" },
+      { "name": "Scenic Hotel Bay of Islands", "url": "https://www.scenichotelgroup.co.nz/paihia/scenic-hotel-bay-of-islands/", "mice": "https://mice.co.nz/property/6a6096836b1a83f5b2a60e2b" },
+      { "name": "Paihia Pacific Resort Hotel", "url": "https://www.paihiapacific.co.nz", "mice": "https://mice.co.nz/property/6a6f1699beb4cd48a09bf417" },
+      { "name": "Kingsgate Hotel Autolodge Paihia", "url": "https://www.millenniumhotels.com/en/bay-of-islands/kingsgate-hotel-autolodge-paihia/", "mice": "https://mice.co.nz/property/6a57207c4ea0663b86606f0a" },
+      { "name": "Gateway Motel & Apartments", "url": "https://www.gatewaymotel.co.nz", "mice": "https://mice.co.nz/property/6a6096836b1a83f5b2a60e35" },
+      { "name": "Anchorage Motel Paihia", "url": "https://www.anchoragemotel.co.nz", "mice": "https://mice.co.nz/property/6a6096836b1a83f5b2a60e34" }
+    ],
+    "Russell & Opua": [
+      { "name": "The Duke of Marlborough Hotel", "url": "https://www.theduke.co.nz", "mice": "https://mice.co.nz/property/6a6096836b1a83f5b2a60e2d" },
+      { "name": "Eagles Nest", "url": "https://eaglesnest.co.nz", "mice": "https://mice.co.nz/property/6a57207c4ea0663b86606ed7" },
+      { "name": "Arcadia Lodge", "url": "https://www.arcadialodge.co.nz", "mice": "https://mice.co.nz/property/6a6096836b1a83f5b2a60e32" },
+      { "name": "Hananui Lodge & Apartments", "url": "https://hananui.co.nz", "mice": "https://mice.co.nz/property/6a6096836b1a83f5b2a60e33" },
+      { "name": "The Sanctuary at Bay of Islands", "url": "https://sanctuarybayofislands.co.nz", "mice": "https://mice.co.nz/property/6a6096836b1a83f5b2a60e31" }
+    ],
+    "Matauri Bay": [
+      { "name": "Rosewood Kauri Cliffs", "url": "https://www.rosewoodhotels.com/en/kauri-cliffs", "mice": "https://mice.co.nz/property/6a57207c4ea0663b86606f47" }
+    ]
+  },
+  "attractions": [
+    { "name": "Waitangi Treaty Grounds", "area": "Waitangi · ~20 min", "note": "New Zealand's founding site, beside the cruise wharf.", "url": "https://www.waitangi.org.nz/" },
+    { "name": "Kauri Cliffs Golf", "area": "Matauri Bay · ~40 min", "note": "World-ranked clifftop golf course. Clubs carried.", "url": "https://www.rosewoodhotels.com/en/kauri-cliffs" },
+    { "name": "Bay of Islands Golf Club", "area": "Kerikeri · ~15 min", "note": "Established 18-hole course near the airport.", "url": "https://bayofislandsgolf.co.nz" },
+    { "name": "Stone Store & Kemp House", "area": "Kerikeri Basin · ~12 min", "note": "The country's oldest stone and timber buildings." },
+    { "name": "Hole in the Rock cruise", "area": "Departs Paihia", "note": "Dolphins and the Hole in the Rock at Motukōkako." },
+    { "name": "Russell (Kororāreka)", "area": "By ferry · ~25 min", "note": "Historic waterfront village, NZ's first capital." },
+    { "name": "Pompallier Mission & Printery", "area": "Russell", "note": "Historic French Catholic printery and tannery.", "url": "https://www.visitheritage.co.nz/visit/northland/pompallier-mission-and-printery" },
+    { "name": "Haruru Falls", "area": "~5 km from Paihia", "note": "Horseshoe falls and the mangrove boardwalk." }
   ]
 }

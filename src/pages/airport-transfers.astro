@@ -102,6 +102,34 @@ const jsonld = [faqSchema, serviceSchema];
 </div></section>
 
 <section class="band"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Where to stay</p><h2>Bay of Islands accommodation.</h2><p class="sub">Hotels and lodges across the bay — each linked to its own site and its MICE listing. We transfer to every door.</p></div>
+  <div class="hotels">
+    {Object.entries(t.accommodation).map(([group, list]) => (
+    <div class="hotelgroup">
+      <h4>{group}</h4>
+      <ul>
+        {list.map((h) => (<li><a class="h" href={h.url} target="_blank" rel="noopener">{h.name}</a><a class="mice" href={h.mice} target="_blank" rel="noopener">MICE ↗</a></li>))}
+      </ul>
+    </div>
+    ))}
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Things to do &amp; golf</p><h2>Around the bay.</h2><p class="sub">Points of interest across the region — we run a transfer to any of them.</p></div>
+  <div class="dogrid">
+    {t.attractions.map((a) => (
+    <div class="do">
+      <h4>{a.url ? <a href={a.url} target="_blank" rel="noopener">{a.name}</a> : a.name}</h4>
+      <div class="meta">{a.area}</div>
+      <p>{a.note}</p>
+      <a href="#book">Get there →</a>
+    </div>
+    ))}
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
   <div class="sechead"><p class="eyebrow">How it runs</p><h2>Gate to door, handled.</h2></div>
   <div class="steps">
     <div class="step"><div class="dotc"></div><h4>You book your flight</h4><p>Flight number and drop-off. Fixed price back in seconds.</p></div>

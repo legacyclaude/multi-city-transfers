@@ -187,3 +187,15 @@
     .step::after{display:none}
     nav.links{display:none}.hero h1{font-size:2.3rem}
   }
+
+/* hotels directory (real, linked) */
+.hotels{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hotelgroup{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px}
+.hotelgroup h4{font-size:1.12rem;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--page)}
+.hotelgroup ul{list-style:none;margin:0;padding:0}
+.hotelgroup li{padding:9px 0;border-bottom:1px solid var(--page);font-size:.94rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.hotelgroup li:last-child{border-bottom:0}
+.hotelgroup li a.h{font-weight:600;color:var(--ink)}
+.hotelgroup li a.h:hover{color:var(--coral-d)}
+.hotelgroup li a.mice{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--coral-d);font-weight:700;white-space:nowrap}
+@media(max-width:860px){.hotels{grid-template-columns:1fr}}

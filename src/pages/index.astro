@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import vehicles from '../data/vehicles.json';
+import town from '../data/towns/kerikeri.json';
 ---
 <Base title='Kerikeri & Bay of Islands Airport Transfers'>
 <style is:global>
@@ -343,18 +344,12 @@ import vehicles from '../data/vehicles.json';
 <section id="stay"><div class="wrap">
   <div class="sechead"><p class="eyebrow">Where you're staying</p><h2>We serve every bed in the bay.</h2><p class="sub">Pick your town — or just enter your address at booking and we'll quote the door.</p></div>
   <div class="staydir">
+    {Object.entries(town.accommodation).map(([group, list]) => (
     <div class="town">
-      <div class="thead"><h4>Kerikeri</h4><span>~10 min · 32 stays</span></div>
-      <ul><li><a href="#">Kauri Cliffs</a></li><li><a href="#">Kerikeri boutique lodges</a></li><li><a href="#">Town hotels &amp; motels</a></li></ul>
+      <div class="thead"><h4>{group}</h4><span>{list.length} listed</span></div>
+      <ul>{list.map((h) => (<li><a href={h.url} target="_blank" rel="noopener">{h.name}</a></li>))}</ul>
     </div>
-    <div class="town">
-      <div class="thead"><h4>Paihia &amp; Waitangi</h4><span>~25 min · 41 stays</span></div>
-      <ul><li><a href="#">Copthorne Bay of Islands</a></li><li><a href="#">Paihia waterfront hotels</a></li><li><a href="#">Waitangi resorts</a></li></ul>
-    </div>
-    <div class="town">
-      <div class="thead"><h4>Russell &amp; Opua</h4><span>via ferry · 14 stays</span></div>
-      <ul><li><a href="#">Eagles Nest</a></li><li><a href="#">The Duke of Marlborough</a></li><li><a href="#">Russell boutique &amp; B&amp;Bs</a></li></ul>
-    </div>
+    ))}
   </div>
   <div class="staycta">Staying somewhere not listed? <b>Add your address when you book</b> — we quote any door in the bay. <a href="#book" class="btn coral" style="margin-left:8px">Book now →</a></div>
 </div></section>
