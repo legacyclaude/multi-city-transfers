@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import t from '../data/towns/kerikeri.json';
+const arrLead = (f) => `${t.airline} flight ${f.fl} operates daily from ${t.hub} (${t.hubCode}) to ${t.name} / ${t.region} (${t.code}), arriving around ${f.time} on a ${f.aircraft} — about a 50-minute flight.`;
+const depLead = (f) => `${t.airline} flight ${f.fl} departs ${t.name} (${t.code}) for ${t.hub} (${t.hubCode}) around ${f.time} on a ${f.aircraft} — about a 50-minute flight.`;
 ---
 <Base title='Kerikeri (KKE) Flights — Every Air New Zealand Service | Bay of Islands Transfers'>
 <style is:global>
@@ -92,187 +95,59 @@ import Base from '../layouts/Base.astro';
 
 <!-- ARRIVALS -->
 <section id="arrivals" class="band"><div class="wrap">
-  <h2 class="grp">Arrivals into Kerikeri</h2>
-  <p class="grpsub">Flights from Auckland (AKL) to Kerikeri / Bay of Islands (KKE).</p>
+  <h2 class="grp">Arrivals into {t.name}</h2>
+  <p class="grpsub">Flights from {t.hub} ({t.hubCode}) to {t.name} / {t.region} ({t.code}).</p>
 
+  {t.arrivals.map((f) => (
   <article class="fl">
-    <h3>NZ5276 — Auckland to Kerikeri</h3>
-    <div class="route">AKL → KKE · Air New Zealand · daily</div>
-    <p class="lead">Air New Zealand flight NZ5276 operates daily from Auckland (AKL) to Kerikeri / Bay of Islands (KKE), arriving around 12:20 after an 11:30 departure — about a 50-minute flight on a Dash 8-300 turboprop.</p>
+    <h3>{f.fl} — {t.hub} to {t.name}</h3>
+    <div class="route">{t.hubCode} → {t.code} · {t.airline} · daily</div>
+    <p class="lead">{arrLead(f)}</p>
     <div class="facts">
-      <div class="f"><span>Arrives</span><b>12:20</b></div>
-      <div class="f"><span>Flight time</span><b>~50 min</b></div>
-      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
-      <div class="f"><span>Codeshare</span><b>SQ4390</b></div>
+      <div class="f"><span>Arrives</span><b>{f.time}</b></div>
+      <div class="f"><span>Flight time</span><b>{t.flightTime}</b></div>
+      <div class="f"><span>Aircraft</span><b>{f.aircraft}</b></div>
+      <div class="f"><span>From</span><b>{t.hub}</b></div>
     </div>
     <div class="ground">
-      <h4>Getting from Kerikeri Airport</h4>
+      <h4>Getting from {t.airportName}</h4>
       <ul>
-        <li class="ours"><span>Private transfer — we meet NZ5276, tracked live</span><b>Fixed price</b></li>
-        <li><span>To Kerikeri town</span><b>~10 min</b></li>
-        <li><span>To Paihia &amp; Waitangi</span><b>~25 min</b></li>
-        <li><span>To Russell (via Opua ferry)</span><b>~25 min</b></li>
-        <li><span>Shuttle / taxi at KKE</span><b>Limited</b></li>
+        <li class="ours"><span>Private transfer — we meet {f.fl}, tracked live</span><b>Fixed price</b></li>
+        {t.driveTimes.map((d) => (<li><span>To {d.to}</span><b>{d.t}</b></li>))}
       </ul>
     </div>
-    <div class="fcta"><span>Landing on NZ5276?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+    <div class="fcta"><span>Landing on {f.fl}?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
   </article>
-
-  <article class="fl">
-    <h3>NZ5444 — Auckland to Kerikeri</h3>
-    <div class="route">AKL → KKE · Air New Zealand · daily</div>
-    <p class="lead">Air New Zealand flight NZ5444 operates daily from Auckland (AKL) to Kerikeri (KKE), arriving around 13:15 on a Dash 8-300 — about a 50-minute flight.</p>
-    <div class="facts">
-      <div class="f"><span>Arrives</span><b>13:15</b></div>
-      <div class="f"><span>Flight time</span><b>~50 min</b></div>
-      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
-      <div class="f"><span>From</span><b>Auckland</b></div>
-    </div>
-    <div class="ground">
-      <h4>Getting from Kerikeri Airport</h4>
-      <ul>
-        <li class="ours"><span>Private transfer — we meet NZ5444, tracked live</span><b>Fixed price</b></li>
-        <li><span>To Kerikeri town</span><b>~10 min</b></li>
-        <li><span>To Paihia &amp; Waitangi</span><b>~25 min</b></li>
-        <li><span>To Russell (via Opua ferry)</span><b>~25 min</b></li>
-      </ul>
-    </div>
-    <div class="fcta"><span>Landing on NZ5444?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
-  </article>
-
-  <article class="fl">
-    <h3>NZ5268 — Auckland to Kerikeri</h3>
-    <div class="route">AKL → KKE · Air New Zealand · daily</div>
-    <p class="lead">Air New Zealand flight NZ5268 operates daily from Auckland (AKL) to Kerikeri (KKE), arriving around 14:35 on a Dash 8-300 — about a 50-minute flight.</p>
-    <div class="facts">
-      <div class="f"><span>Arrives</span><b>14:35</b></div>
-      <div class="f"><span>Flight time</span><b>~50 min</b></div>
-      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
-      <div class="f"><span>From</span><b>Auckland</b></div>
-    </div>
-    <div class="ground">
-      <h4>Getting from Kerikeri Airport</h4>
-      <ul>
-        <li class="ours"><span>Private transfer — we meet NZ5268, tracked live</span><b>Fixed price</b></li>
-        <li><span>To Kerikeri town</span><b>~10 min</b></li>
-        <li><span>To Paihia &amp; Waitangi</span><b>~25 min</b></li>
-        <li><span>To Russell (via Opua ferry)</span><b>~25 min</b></li>
-      </ul>
-    </div>
-    <div class="fcta"><span>Landing on NZ5268?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
-  </article>
-
-  <article class="fl">
-    <h3>NZ5270 — Auckland to Kerikeri</h3>
-    <div class="route">AKL → KKE · Air New Zealand · daily</div>
-    <p class="lead">Air New Zealand flight NZ5270 operates daily from Auckland (AKL) to Kerikeri (KKE), arriving around 17:05 on a Dash 8-300 — the last inbound service of the day, about a 50-minute flight.</p>
-    <div class="facts">
-      <div class="f"><span>Arrives</span><b>17:05</b></div>
-      <div class="f"><span>Flight time</span><b>~50 min</b></div>
-      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
-      <div class="f"><span>From</span><b>Auckland</b></div>
-    </div>
-    <div class="ground">
-      <h4>Getting from Kerikeri Airport</h4>
-      <ul>
-        <li class="ours"><span>Private transfer — we meet NZ5270, tracked live</span><b>Fixed price</b></li>
-        <li><span>To Kerikeri town</span><b>~10 min</b></li>
-        <li><span>To Paihia &amp; Waitangi</span><b>~25 min</b></li>
-        <li><span>To Russell (via Opua ferry)</span><b>~25 min</b></li>
-      </ul>
-    </div>
-    <div class="fcta"><span>Landing on NZ5270?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
-  </article>
+  ))}
 </div></section>
 
 <!-- DEPARTURES -->
 <section id="departures"><div class="wrap">
-  <h2 class="grp">Departures from Kerikeri</h2>
-  <p class="grpsub">Flights from Kerikeri (KKE) to Auckland (AKL) — book a transfer to the airport in good time.</p>
+  <h2 class="grp">Departures from {t.name}</h2>
+  <p class="grpsub">Flights from {t.name} ({t.code}) to {t.hub} ({t.hubCode}) — book a transfer to the airport in good time.</p>
 
+  {t.departures.map((f) => (
   <article class="fl">
-    <h3>NZ5267 — Kerikeri to Auckland</h3>
-    <div class="route">KKE → AKL · Air New Zealand · daily</div>
-    <p class="lead">Air New Zealand flight NZ5267 departs Kerikeri (KKE) for Auckland (AKL) around 09:55 on a Dash 8-300 — the first service out each day. We recommend an airport pickup about 40 minutes before departure.</p>
+    <h3>{f.fl} — {t.name} to {t.hub}</h3>
+    <div class="route">{t.code} → {t.hubCode} · {t.airline} · daily</div>
+    <p class="lead">{depLead(f)}</p>
     <div class="facts">
-      <div class="f"><span>Departs</span><b>09:55</b></div>
-      <div class="f"><span>Flight time</span><b>~50 min</b></div>
-      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
-      <div class="f"><span>To</span><b>Auckland</b></div>
+      <div class="f"><span>Departs</span><b>{f.time}</b></div>
+      <div class="f"><span>Flight time</span><b>{t.flightTime}</b></div>
+      <div class="f"><span>Aircraft</span><b>{f.aircraft}</b></div>
+      <div class="f"><span>To</span><b>{t.hub}</b></div>
     </div>
     <div class="ground">
       <h4>Transfer to the airport</h4>
       <ul>
-        <li class="ours"><span>Private transfer — timed to NZ5267</span><b>Fixed price</b></li>
+        <li class="ours"><span>Private transfer — timed to {f.fl}</span><b>Fixed price</b></li>
         <li><span>From Paihia</span><b>~25 min</b></li>
         <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
       </ul>
     </div>
-    <div class="fcta"><span>Flying out on NZ5267?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
+    <div class="fcta"><span>Flying out on {f.fl}?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
   </article>
-
-  <article class="fl">
-    <h3>NZ5273 — Kerikeri to Auckland</h3>
-    <div class="route">KKE → AKL · Air New Zealand · daily</div>
-    <p class="lead">Air New Zealand flight NZ5273 departs Kerikeri (KKE) for Auckland (AKL) around 12:50 on a Dash 8-300 — about a 50-minute flight.</p>
-    <div class="facts">
-      <div class="f"><span>Departs</span><b>12:50</b></div>
-      <div class="f"><span>Flight time</span><b>~50 min</b></div>
-      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
-      <div class="f"><span>To</span><b>Auckland</b></div>
-    </div>
-    <div class="ground">
-      <h4>Transfer to the airport</h4>
-      <ul>
-        <li class="ours"><span>Private transfer — timed to NZ5273</span><b>Fixed price</b></li>
-        <li><span>From Paihia</span><b>~25 min</b></li>
-        <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
-      </ul>
-    </div>
-    <div class="fcta"><span>Flying out on NZ5273?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
-  </article>
-
-  <article class="fl">
-    <h3>NZ5443 — Kerikeri to Auckland</h3>
-    <div class="route">KKE → AKL · Air New Zealand · daily</div>
-    <p class="lead">Air New Zealand flight NZ5443 departs Kerikeri (KKE) for Auckland (AKL) around 13:50 on a Dash 8-300 — about a 50-minute flight.</p>
-    <div class="facts">
-      <div class="f"><span>Departs</span><b>13:50</b></div>
-      <div class="f"><span>Flight time</span><b>~50 min</b></div>
-      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
-      <div class="f"><span>To</span><b>Auckland</b></div>
-    </div>
-    <div class="ground">
-      <h4>Transfer to the airport</h4>
-      <ul>
-        <li class="ours"><span>Private transfer — timed to NZ5443</span><b>Fixed price</b></li>
-        <li><span>From Paihia</span><b>~25 min</b></li>
-        <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
-      </ul>
-    </div>
-    <div class="fcta"><span>Flying out on NZ5443?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
-  </article>
-
-  <article class="fl">
-    <h3>NZ5269 — Kerikeri to Auckland</h3>
-    <div class="route">KKE → AKL · Air New Zealand · daily</div>
-    <p class="lead">Air New Zealand flight NZ5269 departs Kerikeri (KKE) for Auckland (AKL) around 15:10 on a Dash 8-300 — about a 50-minute flight.</p>
-    <div class="facts">
-      <div class="f"><span>Departs</span><b>15:10</b></div>
-      <div class="f"><span>Flight time</span><b>~50 min</b></div>
-      <div class="f"><span>Aircraft</span><b>Dash 8-300</b></div>
-      <div class="f"><span>To</span><b>Auckland</b></div>
-    </div>
-    <div class="ground">
-      <h4>Transfer to the airport</h4>
-      <ul>
-        <li class="ours"><span>Private transfer — timed to NZ5269</span><b>Fixed price</b></li>
-        <li><span>From Paihia</span><b>~25 min</b></li>
-        <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
-      </ul>
-    </div>
-    <div class="fcta"><span>Flying out on NZ5269?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
-  </article>
+  ))}
 </div></section>
 
 <section id="book" class="book-final"><div class="wrap">

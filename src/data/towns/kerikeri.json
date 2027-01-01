@@ -1,0 +1,30 @@
+{
+  "slug": "kerikeri",
+  "name": "Kerikeri",
+  "code": "KKE",
+  "airportName": "Kerikeri Airport",
+  "region": "Bay of Islands",
+  "airline": "Air New Zealand",
+  "hub": "Auckland",
+  "hubCode": "AKL",
+  "aircraft": "Dash 8-300",
+  "flightTime": "~50 min",
+  "boardDate": "Saturday 2 January",
+  "driveTimes": [
+    { "to": "Kerikeri town", "t": "~10 min" },
+    { "to": "Paihia & Waitangi", "t": "~25 min" },
+    { "to": "Russell (via Opua ferry)", "t": "~25 min" }
+  ],
+  "arrivals": [
+    { "fl": "NZ5276", "time": "12:20", "aircraft": "Dash 8-300" },
+    { "fl": "NZ5444", "time": "13:15", "aircraft": "Dash 8-300" },
+    { "fl": "NZ5268", "time": "14:35", "aircraft": "Dash 8-300" },
+    { "fl": "NZ5270", "time": "17:05", "aircraft": "Dash 8-300" }
+  ],
+  "departures": [
+    { "fl": "NZ5267", "time": "09:55", "aircraft": "Dash 8-300" },
+    { "fl": "NZ5273", "time": "12:50", "aircraft": "Dash 8-300" },
+    { "fl": "NZ5443", "time": "13:50", "aircraft": "Dash 8-300" },
+    { "fl": "NZ5269", "time": "15:10", "aircraft": "Dash 8-300" }
+  ]
+}
