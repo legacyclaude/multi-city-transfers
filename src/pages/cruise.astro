@@ -1,92 +1,55 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const title = 'Bay of Islands Cruise Transfers & Shore Excursions — Waitangi Wharf';
+const description =
+  'Private cruise shore transfers and excursions in the Bay of Islands. Met at Waitangi Wharf, private tours to Russell, Kauri Cliffs and the Hole in the Rock, back before all-aboard. Fixed prices.';
+const canonical = 'https://multi-city-transfers.pages.dev/cruise';
+
+const calls = [
+  { date: 'Sun 3 Jan', ship: 'Norwegian Spirit', line: 'Norwegian Cruise Line', inport: '07:00 – 16:00' },
+  { date: 'Sun 10 Jan', ship: 'Carnival Splendor', line: 'Carnival Cruise Line', inport: '07:00 – 16:00' },
+  { date: 'Wed 13 Jan', ship: 'Seven Seas Explorer', line: 'Regent Seven Seas', inport: '07:00 – 18:00' },
+  { date: 'Fri 15 Jan', ship: 'Seven Seas Explorer', line: 'Regent Seven Seas', inport: '07:00 – 16:00' },
+  { date: 'Tue 19 Jan', ship: 'Azamara Pursuit', line: 'Azamara', inport: '06:30 – 18:00' },
+];
+
+const faqs = [
+  { q: 'Is the Bay of Islands a tender port?', a: 'Yes. Cruise ships anchor off Paihia and Waitangi and run tenders ashore to Waitangi Wharf — about a 15–20 minute ride. We meet you right at the wharf as you step off the tender.' },
+  { q: 'Will you get me back before the ship leaves?', a: 'Always. Every shore day is planned to your ship\u2019s all-aboard time with a comfortable margin built in, and we adjust on the day if the tender runs late. Getting you back on time is the whole point of a private transfer over a DIY day.' },
+  { q: 'Can you do a private tour instead of the ship\u2019s excursion?', a: 'Yes. You get your own vehicle and driver, your own itinerary and pace, usually at a better price than the ship\u2019s coach tours — and without the crowds and queues.' },
+  { q: 'Can I get across to Russell on a port day?', a: 'Yes. We handle the Paihia–Russell passenger ferry or the Opua car ferry as part of the day and keep everything timed to your return tender.' },
+  { q: 'What can I see on a shore day from Waitangi?', a: 'Popular options are the Waitangi Treaty Grounds (right by the wharf), a Hole in the Rock dolphin cruise from Paihia, historic Russell across the bay, the Kerikeri Stone Store, and Kauri Cliffs for golfers. We build the day around what you want to see.' },
+  { q: 'How much is a cruise shore transfer or tour?', a: 'A fixed price is quoted up front for the whole day, based on the vehicle and the itinerary you choose — no meters and no surprises.' },
+  { q: 'Do you take larger groups off the ship?', a: 'Yes. Vans carry up to ten, and Mercedes V-Class and Sprinter vehicles are available in selected areas. We handle families, friends travelling together and small private groups.' },
+  { q: 'Which ships call at the Bay of Islands?', a: 'Lines including Norwegian, Carnival, Princess, Royal Caribbean, Holland America, Celebrity, Regent Seven Seas and Azamara call through the season. See the upcoming calls listed on this page.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Cruise shore transfer and excursion',
+  name: 'Bay of Islands Cruise Transfers',
+  areaServed: ['Bay of Islands', 'Paihia', 'Waitangi', 'Russell', 'Kerikeri', 'Northland'],
+  provider: { '@type': 'LocalBusiness', name: 'Kerikeri Transfers', areaServed: 'Bay of Islands, New Zealand' },
+};
+const jsonld = [faqSchema, serviceSchema];
 ---
-<Base title='Bay of Islands Cruise Transfers & Shore Excursions'>
+<Base title={title} description={description} canonical={canonical} jsonld={jsonld}>
 <style is:global>
-  :root{
-    --night:#16102b; --night-2:#1f1640; --panel:#241a47; --panel-2:#2c2154;
-    --ink:#1c1630; --ink-soft:#5f5873; --page:#f4f0ea; --surface:#fff;
-    --coral:#f0574b; --coral-d:#d23a2e; --gold:#f5a524; --mint:#28d3a7;
-    --line:#ebe4d8; --line-n:#3a2d63; --cream:#efe7da;
-    --sans:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
-    --grad:linear-gradient(100deg,#f0574b,#f5a524);
-    --shadow:0 2px 4px rgba(20,16,40,.05),0 16px 44px rgba(20,16,40,.09);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--page);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3,h4{font-weight:800;letter-spacing:-.025em;line-height:1.07;margin:0}
-  a{color:var(--coral-d);text-decoration:none}a:hover{opacity:.75}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin:0 0 16px;color:var(--coral)}
-  .btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font-size:.9rem;transition:transform .12s,box-shadow .12s}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,16,40,.22);color:#fff}
-  .btn.grad{background:var(--grad);color:#2a1600}
-  .btn.coral{background:var(--coral)}.btn.coral:hover{background:var(--coral-d)}
-  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
-
-  header.bar{position:absolute;top:0;left:0;right:0;z-index:40}
-  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
-  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:-.03em;font-size:1.2rem}
-  .logo .dot{width:11px;height:11px;border-radius:50%;background:var(--grad)}
-  nav.links a{margin-left:26px;font-size:.88rem;color:#bdb3d8;font-weight:600}
-  nav.links a:hover{color:#fff;opacity:1}
-
-  .hero{background:radial-gradient(1100px 600px at 80% -5%,rgba(240,87,75,.4),transparent 55%),
-        radial-gradient(800px 500px at 0% 100%,rgba(245,165,36,.18),transparent 55%),var(--night);
-        color:#fff;padding:128px 0 78px}
-  .hero .eyebrow{color:var(--gold)}
-  .hero h1{font-size:3.3rem;max-width:15ch;margin:0 0 20px}
-  .hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .hero p.lead{font-size:1.18rem;color:#cabfe4;max-width:52ch;margin:0 0 28px}
-  .hero .cta{display:flex;gap:13px;flex-wrap:wrap}
-  .portfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border:1px solid var(--line-n);border-radius:14px;overflow:hidden}
+  .lf{max-width:780px}
+  .lf p{margin:0 0 17px;font-size:1.04rem;color:var(--ink)}
+  .lf h3{font-size:1.5rem;margin:34px 0 10px}
+  .portfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border:1px solid var(--line-n);border-radius:14px;overflow:hidden}
   .portfacts .pf{padding:18px 20px;border-right:1px solid var(--line-n)}
   .portfacts .pf:last-child{border-right:0}
   .portfacts .pf span{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#9d93c0;margin-bottom:6px}
   .portfacts .pf b{font-size:1.1rem;color:#fff}
-
-  section{padding:72px 0}
-  .sechead{max-width:58ch;margin-bottom:38px}
-  section h2{font-size:2.1rem;margin:0 0 10px}
-  section .sub{color:var(--ink-soft);font-size:1.05rem;margin:0}
-  .band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-
-  /* shore day steps */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
-  .step{position:relative;padding:0 22px}
-  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:.8rem;color:var(--coral);font-weight:700}
-  .step::after{content:"";position:absolute;top:34px;left:calc(-50% + 20px);right:calc(50% + 20px);height:2px;background:var(--line)}
-  .step:first-child::after{display:none}
-  .step .dotc{width:16px;height:16px;border-radius:50%;background:var(--grad);margin:10px 0 16px}
-  .step h4{font-size:1.1rem;margin:0 0 6px}
-  .step p{font-size:.9rem;color:var(--ink-soft);margin:0}
-
-  /* excursions */
-  .dogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .do{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
-  .do h4{font-size:1.12rem;margin:0 0 4px}
-  .do .meta{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
-  .do p{font-size:.9rem;color:var(--ink-soft);margin:0 0 14px}
-  .do a{font-weight:700;font-size:.85rem}
-
-  /* why */
-  .why{background:var(--night);color:#fff}
-  .why h2{color:#fff}.why .sub{color:#bdb3d8}.why .eyebrow{color:var(--gold)}
-  .whygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .w{border-top:2px solid;border-image:var(--grad) 1;padding-top:18px}
-  .w .n{font-family:var(--mono);color:var(--gold);font-weight:700;font-size:.9rem}
-  .w h4{color:#fff;font-size:1.15rem;margin:8px 0 6px}
-  .w p{color:#bdb3d8;font-size:.92rem;margin:0}
-
-  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 22px;margin-bottom:12px;box-shadow:var(--shadow)}
-  summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:17px 36px 17px 0;list-style:none;position:relative}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:2px;top:14px;color:var(--coral);font-size:1.4rem;font-weight:400}
-  details[open] summary::after{content:"–"}
-  details p{margin:0 0 18px;color:var(--ink-soft);font-size:.94rem;max-width:72ch}
-
   .callscard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
   table.calls{width:100%;border-collapse:collapse;font-size:.94rem}
   table.calls th,table.calls td{text-align:left;padding:14px 22px;border-bottom:1px solid var(--page)}
@@ -96,46 +59,28 @@ import Base from '../layouts/Base.astro';
   table.calls .d{font-family:var(--mono);font-weight:700;white-space:nowrap}
   table.calls .ship{font-weight:700}
   table.calls .inport{font-family:var(--mono);color:var(--ink-soft);white-space:nowrap}
-  table.calls td.act a{font-weight:700;font-size:.82rem;white-space:nowrap}
+  table.calls td.act a{font-weight:700;font-size:.82rem;white-space:nowrap;color:var(--coral-d)}
   .callsnote{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-top:14px;letter-spacing:.04em}
-  @media(max-width:680px){table.calls .line{display:none}}
-
-  .book-final{background:radial-gradient(800px 400px at 50% -30%,rgba(240,87,75,.4),transparent 60%),var(--night);color:#fff;text-align:center}
-  .book-final .wrap{max-width:640px}.book-final h2{font-size:2.5rem;color:#fff}.book-final .sub{color:#cabfe4}.book-final .eyebrow{color:var(--gold)}
-
-  footer{background:#0f0a20;color:#9488b5;padding:42px 0;font-size:.88rem}
-  footer .logo{margin-bottom:12px}footer a{color:#d6cdea}
-  footer .fine{margin-top:8px;color:#6d6190;font-size:.82rem}
-
-  @media(max-width:880px){
-    .portfacts,.steps,.dogrid,.whygrid{grid-template-columns:1fr 1fr}
-    .step::after{display:none}
-    nav.links{display:none}.hero h1{font-size:2.2rem}
-  }
+  @media(max-width:680px){table.calls .line{display:none}.portfacts{grid-template-columns:1fr 1fr}}
 </style>
-
 
 <header class="bar"><div class="wrap">
   <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
   <nav class="links">
-    <a href="/">Flights</a>
-    <a href="/#getting">Getting there</a>
-    <a href="#calls">Ship calls</a>
-    <a href="#excursions">Shore trips</a>
-    <a href="#faq">FAQ</a>
+    <a href="/">Home</a>
+    <a href="/airport-transfers">Airport</a>
+    <a href="/cruise">Cruise</a>
+    <a href="/conference-transport">Conferences</a>
+    <a href="/flights">Flights</a>
   </nav>
-  <a href="#book" class="btn coral">Book now</a>
+  <a href="#book" class="btn coral">Plan my shore day</a>
 </div></header>
 
-<!-- HERO -->
 <section class="hero"><div class="wrap">
   <p class="eyebrow">Bay of Islands · Cruise arrivals</p>
-  <h1>Off the ship, and <span class="hl">the bay is yours</span>.</h1>
-  <p class="lead">Ships anchor off Paihia and tender in to Waitangi Wharf. We meet you at the wharf, run a private shore day on your terms, and have you back well before all-aboard.</p>
-  <div class="cta">
-    <a href="#book" class="btn grad">Plan my shore day</a>
-    <a href="#excursions" class="btn ghost">See shore trips</a>
-  </div>
+  <h1>Off the ship, and the bay is yours.</h1>
+  <p class="lead">Private cruise shore transfers and tours from Waitangi Wharf — met at the tender, your own itinerary, back well before all-aboard.</p>
+  <div class="cta"><a href="#book" class="btn grad">Plan my shore day</a><a href="#calls" class="btn ghost">Ship calls</a></div>
   <div class="portfacts">
     <div class="pf"><span>Port type</span><b>Tender / anchorage</b></div>
     <div class="pf"><span>Tender lands</span><b>Waitangi Wharf</b></div>
@@ -144,39 +89,33 @@ import Base from '../layouts/Base.astro';
   </div>
 </div></section>
 
-<!-- SHORE DAY STEPS -->
-<section class="band"><div class="wrap">
-  <div class="sechead"><p class="eyebrow">Your shore day</p><h2>Tender to all-aboard, handled.</h2></div>
-  <div class="steps">
-    <div class="step"><div class="dotc"></div><h4>Tender ashore</h4><p>Ships anchor off Paihia; tenders land at Waitangi Wharf.</p></div>
-    <div class="step"><div class="dotc"></div><h4>We meet you</h4><p>Driver waiting at the wharf with a name board.</p></div>
-    <div class="step"><div class="dotc"></div><h4>Your day, private</h4><p>Russell, Kauri Cliffs, the Hole in the Rock — your pace, not a packed coach.</p></div>
-    <div class="step"><div class="dotc"></div><h4>Back before all-aboard</h4><p>We track your departure time and return you with margin to spare.</p></div>
+<section><div class="wrap">
+  <div class="lf">
+    <p>The Bay of Islands is one of New Zealand\u2019s most popular cruise calls, and it is a tender port: ships anchor off Paihia and Waitangi, and tenders bring passengers ashore to Waitangi Wharf. From the wharf, a private transfer turns a few hours ashore into a proper day out — and, crucially, gets you back to the tender in good time.</p>
+    <p>A ship\u2019s coach excursion means queues, fixed stops and a full bus. A private shore transfer is the opposite: your own vehicle and driver, the stops you choose, and a schedule built backwards from your all-aboard time so you are never the passenger running for the last tender.</p>
+    <h3>A private shore day, timed to your ship</h3>
+    <p>Tell us your ship, your date and your all-aboard time, and we build the day around it — whether that is the Waitangi Treaty Grounds beside the wharf, a dolphin cruise out to the Hole in the Rock, historic Russell across the water, or the Stone Store and vineyards of Kerikeri. If the weather turns or the tender is late, we adjust on the spot.</p>
   </div>
 </div></section>
 
-<!-- SHIP CALLS -->
-<section id="calls"><div class="wrap">
+<section id="calls" class="band"><div class="wrap">
   <div class="sechead"><p class="eyebrow">Ships in port</p><h2>Upcoming Bay of Islands cruise calls.</h2><p class="sub">Straight from our cruise schedule — find your ship and book a private shore day.</p></div>
   <div class="callscard"><table class="calls">
     <thead><tr><th>Date</th><th>Ship</th><th class="line">Cruise line</th><th>In port</th><th></th></tr></thead>
     <tbody>
-      <tr><td class="d">Sun 3 Jan</td><td class="ship">Norwegian Spirit</td><td class="line">Norwegian Cruise Line</td><td class="inport">07:00 – 16:00</td><td class="act"><a href="#book">Shore day →</a></td></tr>
-      <tr><td class="d">Sun 10 Jan</td><td class="ship">Carnival Splendor</td><td class="line">Carnival Cruise Line</td><td class="inport">07:00 – 16:00</td><td class="act"><a href="#book">Shore day →</a></td></tr>
-      <tr><td class="d">Wed 13 Jan</td><td class="ship">Seven Seas Explorer</td><td class="line">Regent Seven Seas</td><td class="inport">07:00 – 18:00</td><td class="act"><a href="#book">Shore day →</a></td></tr>
-      <tr><td class="d">Fri 15 Jan</td><td class="ship">Seven Seas Explorer</td><td class="line">Regent Seven Seas</td><td class="inport">07:00 – 16:00</td><td class="act"><a href="#book">Shore day →</a></td></tr>
-      <tr><td class="d">Tue 19 Jan</td><td class="ship">Azamara Pursuit</td><td class="line">Azamara</td><td class="inport">06:30 – 18:00</td><td class="act"><a href="#book">Shore day →</a></td></tr>
+      {calls.map((c) => (
+      <tr><td class="d">{c.date}</td><td class="ship">{c.ship}</td><td class="line">{c.line}</td><td class="inport">{c.inport}</td><td class="act"><a href="#book">Shore day →</a></td></tr>
+      ))}
     </tbody>
   </table></div>
   <p class="callsnote">Schedule from Cruisey · times are tender-port hours at Waitangi · updated as the season is confirmed</p>
 </div></section>
 
-<!-- EXCURSIONS -->
-<section id="excursions" class="band"><div class="wrap">
-  <div class="sechead"><p class="eyebrow">Shore trips</p><h2>Where a day ashore can take you.</h2><p class="sub">Private transfers and tours, all timed to your ship's all-aboard.</p></div>
+<section id="excursions"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Shore trips</p><h2>Where a day ashore can take you.</h2><p class="sub">Private transfers and tours, all timed to your ship\u2019s all-aboard.</p></div>
   <div class="dogrid">
-    <div class="do"><h4>Russell (Kororāreka)</h4><div class="meta">By ferry · half day</div><p>The historic village across the bay — waterfront, lodges, the Duke.</p><a href="#book">Plan it →</a></div>
-    <div class="do"><h4>Waitangi Treaty Grounds</h4><div class="meta">At the wharf · 2–3 hrs</div><p>NZ's founding site, right beside where you land.</p><a href="#book">Plan it →</a></div>
+    <div class="do"><h4>Russell (Kororāreka)</h4><div class="meta">By ferry · half day</div><p>The historic village across the bay — waterfront, lodges and the Duke of Marlborough.</p><a href="#book">Plan it →</a></div>
+    <div class="do"><h4>Waitangi Treaty Grounds</h4><div class="meta">At the wharf · 2–3 hrs</div><p>New Zealand\u2019s founding site, right beside where you land.</p><a href="#book">Plan it →</a></div>
     <div class="do"><h4>Hole in the Rock cruise</h4><div class="meta">From Paihia · half day</div><p>Dolphins and the Hole in the Rock, timed around your ship.</p><a href="#book">Plan it →</a></div>
     <div class="do"><h4>Kauri Cliffs &amp; Kerikeri</h4><div class="meta">~40 min · full day</div><p>Golf, the Stone Store and the orchards of the inland bay.</p><a href="#book">Plan it →</a></div>
     <div class="do"><h4>Haruru Falls &amp; Paihia</h4><div class="meta">~15 min · short trip</div><p>An easy half-day for shorter port calls.</p><a href="#book">Plan it →</a></div>
@@ -184,30 +123,13 @@ import Base from '../layouts/Base.astro';
   </div>
 </div></section>
 
-<!-- WHY -->
-<section class="why"><div class="wrap">
-  <div class="sechead"><p class="eyebrow">Why book with us</p><h2>Shore day without the worry.</h2></div>
-  <div class="whygrid">
-    <div class="w"><div class="n">01</div><h4>Back on time, guaranteed</h4><p>We work to your all-aboard, not ours. Comfortable margin built into every plan.</p></div>
-    <div class="w"><div class="n">02</div><h4>Private, not a packed coach</h4><p>Your own vehicle and driver. Your pace, your stops, no 50-seat queue.</p></div>
-    <div class="w"><div class="n">03</div><h4>Met at the wharf</h4><p>A name board at Waitangi Wharf the moment your tender lands.</p></div>
-    <div class="w"><div class="n">04</div><h4>Flexible on the day</h4><p>Weather turns or the tender's late — we adjust the plan on the spot.</p></div>
-    <div class="w"><div class="n">05</div><h4>Local drivers</h4><p>They know the bay, the roads and the ferry timings inside out.</p></div>
-    <div class="w"><div class="n">06</div><h4>Fixed price</h4><p>Quoted up front for the whole day. No meters, no surprises.</p></div>
-  </div>
+<section id="faq" class="band"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Good to know</p><h2>Cruise shore questions.</h2><p class="sub">Answered in full — and marked up so search engines can lift them.</p></div>
+  {faqs.map((f, i) => (
+  <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
+  ))}
 </div></section>
 
-<!-- FAQ -->
-<section id="faq"><div class="wrap">
-  <div class="sechead"><p class="eyebrow">Good to know</p><h2>Cruise shore questions.</h2><p class="sub">Answered, and marked up for search.</p></div>
-  <details open><summary>Is the Bay of Islands a tender port?</summary><p>Yes. Ships anchor off Paihia and Waitangi and run tenders ashore to Waitangi Wharf — about a 15–20 minute ride. We meet you right at the wharf.</p></details>
-  <details><summary>Will you get me back before the ship leaves?</summary><p>Always. We plan every shore day to your all-aboard time with a comfortable margin, and adjust on the day if the tender runs late.</p></details>
-  <details><summary>Can you do a private tour instead of the ship's excursion?</summary><p>Yes — a private vehicle and driver, your own itinerary and pace, usually at a better price than the ship's coach tours.</p></details>
-  <details><summary>Can I get across to Russell on a port day?</summary><p>Yes. We handle the Paihia–Russell ferry or the Opua car ferry as part of the day and keep it timed to your return.</p></details>
-  <details><summary>How much is a cruise shore transfer?</summary><p>A fixed price is quoted up front for the whole day, based on the vehicle and the itinerary you choose.</p></details>
-</div></section>
-
-<!-- BOOK -->
 <section id="book" class="book-final"><div class="wrap">
   <p class="eyebrow">Fixed price · back before all-aboard</p>
   <h2>Plan your Bay of Islands shore day.</h2>
@@ -217,10 +139,8 @@ import Base from '../layouts/Base.astro';
 
 <footer><div class="wrap">
   <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
-  <p><a href="/">← Back to flights &amp; transfers</a></p>
+  <p><a href="/">← Back to home</a></p>
   <p>Private airport, ferry, cruise and intercity transfers across the Bay of Islands — Kerikeri, Paihia, Waitangi and Russell.</p>
   <p class="fine">Part of the Multi-City Transfers network · Accommodation via MICE · Attractions via Cruisey</p>
 </div></footer>
-
-
 </Base>
