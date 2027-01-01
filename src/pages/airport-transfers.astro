@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import t from '../data/towns/kerikeri.json';
+
+const title = 'Kerikeri Airport Transfers to Paihia, Russell & the Bay of Islands';
+const description =
+  'Private airport transfers from Kerikeri Airport (KKE) to Paihia, Russell, Waitangi and across the Bay of Islands. Flight-tracked, met at arrivals, fixed prices. Sedans, people movers and vans.';
+const canonical = 'https://multi-city-transfers.pages.dev/airport-transfers';
+
+const faqs = [
+  { q: 'How do I book an airport transfer from Kerikeri Airport?', a: 'Enter your flight number and drop-off address and we confirm a fixed price and a driver straight away. We track the flight, meet you inside the terminal with a name board, and take you directly to your door in Paihia, Russell, Kerikeri or anywhere in the Bay of Islands.' },
+  { q: 'How much is a transfer from Kerikeri Airport to Paihia?', a: 'A fixed, door-to-door price is quoted at the time of booking, based on the vehicle class and your destination. Paihia is a direct 25-minute drive; Russell is priced to include the Opua vehicle ferry. There are no meters and no surge pricing — the price you are quoted is the price you pay.' },
+  { q: 'How far is Kerikeri Airport from Paihia, Russell and Kerikeri town?', a: 'Kerikeri Airport (KKE) is about 10 minutes from Kerikeri town, around 25 minutes from Paihia and Waitangi, and roughly 25 minutes to Russell via the Opua car ferry. Kauri Cliffs at Matauri Bay is about 40 minutes away.' },
+  { q: 'Do you track my flight if it is delayed?', a: 'Yes. Every arrival transfer is matched to your flight and tracked live. If your flight runs early or late, your pickup time adjusts automatically — you do not need to call or rebook.' },
+  { q: 'Will the driver wait if my flight is late?', a: 'Yes. Because we track the flight, the driver is already scheduled around the real arrival time, and waiting for a delayed flight is included at no extra charge.' },
+  { q: 'How do I get from Kerikeri Airport to Russell?', a: 'We drive you from the airport to Opua and cross on the Opua–Okiato car ferry, which runs roughly every ten minutes, then on into Russell. The whole connection is handled end to end as one transfer — you do not arrange the ferry separately.' },
+  { q: 'Is there a shuttle or taxi at Kerikeri Airport?', a: 'Kerikeri is a small regional airport with limited taxi and shuttle cover, especially outside the main arrival times. A pre-booked private transfer guarantees a vehicle is waiting for you the moment you land.' },
+  { q: 'Can you carry golf clubs, dive gear or large luggage?', a: 'Yes. Tell us what you are bringing and we size the vehicle to suit — a sedan carries 2 suitcases, a people mover 4, and a van up to 10, with carry-on to match. Golfers heading to Kauri Cliffs and divers are well catered for.' },
+  { q: 'Do you handle group and corporate transfers?', a: 'Yes. For larger groups we use vans, and Mercedes V-Class and Sprinter vehicles are available in selected areas. We handle conference arrivals, incentive groups and wedding parties across the Bay of Islands.' },
+  { q: 'Can you pick up from a cruise ship at Waitangi Wharf?', a: 'Yes. When ships tender into Waitangi Wharf we meet you at the wharf and run a private shore day timed to your all-aboard, so you are always back before the ship departs. See our cruise page for the current ship calls.' },
+  { q: 'What vehicles do you use?', a: 'Our fleet covers three classes — Sedan (1–2 passengers), People Mover (3–4) and Van (5–10) — with premium Mercedes V-Class and Sprinter options available in selected areas, subject to availability.' },
+  { q: 'Do you cover intercity trips such as Kerikeri to Auckland?', a: 'Yes. As well as airport transfers we run point-to-point intercity trips — Kerikeri to Auckland (about 3 hours 20), Kerikeri to Whangārei (about 1 hour 20), and further afield on request.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Airport transfer',
+  name: 'Kerikeri Airport Transfers',
+  areaServed: ['Kerikeri', 'Paihia', 'Waitangi', 'Russell', 'Bay of Islands', 'Northland'],
+  provider: {
+    '@type': 'LocalBusiness',
+    name: 'Kerikeri Transfers',
+    areaServed: 'Bay of Islands, New Zealand',
+  },
+};
+
+const jsonld = [faqSchema, serviceSchema];
+---
+<Base title={title} description={description} canonical={canonical} jsonld={jsonld}>
+<style is:global>
+  .lf{max-width:780px}
+  .lf p{margin:0 0 17px;font-size:1.04rem;color:var(--ink)}
+  .lf h3{font-size:1.5rem;margin:34px 0 10px}
+  .dests{margin-top:8px}
+  .dests .d{padding:20px 0;border-bottom:1px solid var(--line)}
+  .dests .d:last-child{border-bottom:0}
+  .dests .d h4{font-size:1.2rem;margin:0 0 6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .dests .d h4 span{font-family:var(--mono);font-size:.8rem;color:var(--coral-d);font-weight:700}
+  .dests .d p{margin:0;color:var(--ink-soft);font-size:.96rem}
+</style>
+
+<header class="bar"><div class="wrap">
+  <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
+  <nav class="links">
+    <a href="/">Home</a>
+    <a href="/airport-transfers">Airport</a>
+    <a href="/flights">Flights</a>
+    <a href="/cruise">Cruise</a>
+  </nav>
+  <a href="#book" class="btn coral">Book a transfer</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">Kerikeri Airport (KKE) · Bay of Islands</p>
+  <h1>Kerikeri airport transfers to Paihia, Russell &amp; the bay.</h1>
+  <p class="lead">Private, flight-tracked transfers from Kerikeri Airport to every corner of the Bay of Islands — met at arrivals, fixed price, straight to your door.</p>
+  <div class="cta"><a href="#book" class="btn grad">Get a fixed price</a><a href="#faq" class="btn ghost">Common questions</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="lf">
+    <p>Kerikeri Airport (airport code KKE) is the gateway to the Bay of Islands, and a private airport transfer is the simplest way to get from the terminal to your accommodation in Paihia, Russell, Waitangi or Kerikeri town. Every Kerikeri service flies to and from Auckland with Air New Zealand, and we meet each arrival, track it live, and have a driver waiting so your trip carries on without a pause at the airport.</p>
+    <p>Unlike a shuttle pool or a taxi rank — which are limited at a regional airport this size — a booked transfer is door-to-door and priced up front. You tell us your flight and where you are staying; we quote a fixed price, watch the flight, and take you directly there. No waiting for other passengers, no meter, no surprises.</p>
+
+    <h3>Where we take you from Kerikeri Airport</h3>
+  </div>
+
+  <div class="dests">
+    <div class="d"><h4>Paihia &amp; Waitangi <span>~25 min</span></h4><p>The cruise and tour hub of the bay, and home to the Waitangi Treaty Grounds. A direct drive from the airport, no ferry needed — ideal for waterfront hotels and the Hole in the Rock departures.</p></div>
+    <div class="d"><h4>Russell (Kororāreka) <span>~25 min + ferry</span></h4><p>New Zealand's first capital, reached via the Opua car ferry. We handle the crossing as part of the transfer and drop you at your lodge, the Duke of Marlborough, or the Russell waterfront.</p></div>
+    <div class="d"><h4>Kerikeri town <span>~10 min</span></h4><p>The closest destination to the airport — boutique lodges, the historic Stone Store and Kemp House, and the orchards and vineyards of the inland bay.</p></div>
+    <div class="d"><h4>Kauri Cliffs, Matauri Bay <span>~40 min</span></h4><p>One of the world's great golf lodges. We carry clubs and gear, and time the run to your tee or check-in.</p></div>
+  </div>
+
+  <div class="lf">
+    <h3>Flight-tracked, met at arrivals</h3>
+    <p>Every arrival transfer is matched to your flight number and tracked in real time. If your flight is early or delayed, the pickup re-times itself — there is nothing for you to do and no charge for the wait. When you land, your driver is inside the terminal with a name board, ready to help with your bags and take you straight to the vehicle.</p>
+    <h3>Fixed prices, every vehicle class</h3>
+    <p>Prices are quoted door-to-door before you book, by vehicle class: a Sedan for one or two travellers, a People Mover for small groups and families, and a Van for up to ten. Premium Mercedes V-Class and Sprinter vehicles are available in selected areas, subject to availability. Whatever you are carrying — suitcases, golf clubs, dive gear — we size the vehicle to match.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">How it runs</p><h2>Gate to door, handled.</h2></div>
+  <div class="steps">
+    <div class="step"><div class="dotc"></div><h4>You book your flight</h4><p>Flight number and drop-off. Fixed price back in seconds.</p></div>
+    <div class="step"><div class="dotc"></div><h4>We track it</h4><p>Early or late, the pickup re-times itself. No calls.</p></div>
+    <div class="step"><div class="dotc"></div><h4>We meet you</h4><p>Driver waiting at arrivals with a name board.</p></div>
+    <div class="step"><div class="dotc"></div><h4>Straight to your door</h4><p>Paihia, Russell, your lodge — ferry leg included.</p></div>
+  </div>
+</div></section>
+
+<section id="intercity"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Beyond the airport</p><h2>We also run intercity.</h2></div>
+  <div class="chips">
+    <div class="chip">Kerikeri → <b>Auckland</b> · ~3 hr 20</div>
+    <div class="chip">Kerikeri → <b>Whangārei</b> · ~1 hr 20</div>
+    <div class="chip">Paihia → <b>Auckland Airport</b></div>
+    <div class="chip">Bay of Islands → <b>Cape Reinga</b></div>
+  </div>
+</div></section>
+
+<section id="faq" class="band"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">Good to know</p><h2>Kerikeri airport transfer questions.</h2><p class="sub">Answered in full — and marked up so search engines can lift them.</p></div>
+  {faqs.map((f, i) => (
+  <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
+  ))}
+</div></section>
+
+<section id="book" class="book-final"><div class="wrap">
+  <p class="eyebrow">Fixed price · live tracked</p>
+  <h2>Book your Kerikeri airport transfer.</h2>
+  <p class="sub" style="margin:12px 0 28px">Flight number in, destination out, price back. We take it from there.</p>
+  <a href="#" class="btn grad" style="padding:16px 38px;font-size:1.02rem">Get my fixed price</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
+  <p><a href="/">← Back to home</a></p>
+  <p>Private airport, ferry, cruise and intercity transfers across the Bay of Islands — Kerikeri, Paihia, Waitangi and Russell.</p>
+  <p class="fine">Part of the Multi-City Transfers network · Accommodation via MICE · Attractions via Cruisey</p>
+</div></footer>
+</Base>

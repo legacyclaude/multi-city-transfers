@@ -1,5 +1,6 @@
 ---
-const { title } = Astro.props;
+import '../styles/global.css';
+const { title, description, canonical, jsonld = [] } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -7,6 +8,15 @@ const { title } = Astro.props;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  {description && <meta property="og:description" content={description} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  {jsonld.map((obj) => (
+    <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+  ))}
 </head>
 <body>
   <slot />
