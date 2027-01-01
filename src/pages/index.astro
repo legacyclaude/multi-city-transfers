@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import vehicles from '../data/vehicles.json';
 ---
 <Base title='Kerikeri & Bay of Islands Airport Transfers'>
 <style is:global>
@@ -132,6 +133,22 @@ import Base from '../layouts/Base.astro';
   .staycta{margin-top:22px;background:var(--cream);border-radius:14px;padding:18px 22px;font-size:.96rem;color:var(--ink-soft);display:flex;align-items:center;flex-wrap:wrap;gap:6px}
   .staycta b{color:var(--ink)}
 
+  /* vehicles */
+  .vehicles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .vimg{aspect-ratio:16/10;overflow:hidden;background:var(--page)}
+  .vimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .vbody{padding:24px}
+  .vbody h3{font-size:1.4rem;margin:0 0 3px}
+  .vex{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin:0 0 18px}
+  .vspec{list-style:none;margin:0 0 16px;padding:0}
+  .vspec li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--page);font-size:.96rem}
+  .vspec li:last-child{border-bottom:0}
+  .vspec li span{color:var(--ink-soft)}
+  .vspec li b{font-weight:800;font-variant-numeric:tabular-nums}
+  .vbest{font-size:.9rem;color:var(--ink-soft);margin:0}
+  @media(max-width:860px){.vehicles{grid-template-columns:1fr}}
+
   /* do grid */
   .dogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .do{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
@@ -181,6 +198,7 @@ import Base from '../layouts/Base.astro';
   <div class="logo"><span class="dot"></span>Kerikeri Transfers</div>
   <nav class="links">
     <a href="#pass">Your transfer</a>
+    <a href="#vehicles">Vehicles</a>
     <a href="/flights">All flights</a>
     <a href="#getting">Getting there</a>
     <a href="#stay">Stay</a>
@@ -264,6 +282,28 @@ import Base from '../layouts/Base.astro';
     <div class="step"><div class="dotc"></div><h4>We track it</h4><p>Early or late, the pickup re-times itself. No calls.</p></div>
     <div class="step"><div class="dotc"></div><h4>We meet you</h4><p>Driver waiting at arrivals with a name board.</p></div>
     <div class="step"><div class="dotc"></div><h4>Straight to your door</h4><p>Paihia, Russell, your lodge — ferry leg included.</p></div>
+  </div>
+</div></section>
+
+<!-- VEHICLES -->
+<section id="vehicles"><div class="wrap">
+  <div class="sechead"><p class="eyebrow">The fleet</p><h2>Choose your vehicle.</h2><p class="sub">Three classes cover every group and every bag — fixed price per class.</p></div>
+  <div class="vehicles">
+    {vehicles.map((v) => (
+    <div class="vcard">
+      <div class="vimg"><img src={v.image} alt={v.name} loading="lazy" /></div>
+      <div class="vbody">
+        <h3>{v.name}</h3>
+        <p class="vex">{v.example}</p>
+        <ul class="vspec">
+          <li><span>Passengers</span><b>{v.passengers}</b></li>
+          <li><span>Suitcases</span><b>{v.suitcases}</b></li>
+          <li><span>Carry-on</span><b>{v.carryon}</b></li>
+        </ul>
+        <p class="vbest">{v.best}</p>
+      </div>
+    </div>
+    ))}
   </div>
 </div></section>
 

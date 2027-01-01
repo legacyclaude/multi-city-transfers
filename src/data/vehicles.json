@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Sedan",
+    "example": "Toyota Camry or similar",
+    "passengers": "1–2",
+    "suitcases": 2,
+    "carryon": 2,
+    "image": "/vehicles/sedan.jpg",
+    "best": "Couples & solo travellers"
+  },
+  {
+    "name": "People Mover",
+    "example": "Toyota Alphard or similar",
+    "passengers": "3–4",
+    "suitcases": 4,
+    "carryon": 4,
+    "image": "/vehicles/people-mover.jpg",
+    "best": "Families & small groups"
+  },
+  {
+    "name": "Van",
+    "example": "Toyota Hiace or similar",
+    "passengers": "5–10",
+    "suitcases": 10,
+    "carryon": 10,
+    "image": "/vehicles/van.jpg",
+    "best": "Large groups & tours"
+  }
+]
