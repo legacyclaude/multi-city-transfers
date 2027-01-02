@@ -96,46 +96,37 @@
     }
   },
   "rentals": {
-    "inTerminal": [
+    "companies": [
       {
         "name": "Avis",
-        "url": "https://www.avis.co.nz/",
-        "note": "counter in the main terminal, opposite the café; cars in the main car park a short walk away"
+        "url": "https://www.avis.co.nz/"
       },
       {
         "name": "Budget",
-        "url": "https://www.budget.co.nz/en/locations/nz/kerikeri-ni/kke",
-        "note": "desk in the arrivals hall, open for incoming flights"
-      }
-    ],
-    "atAirport": [
+        "url": "https://www.budget.co.nz/en/locations/nz/kerikeri-ni/kke"
+      },
       {
         "name": "Hertz",
-        "url": "https://www.hertz.co.nz/p/car-rentals/new-zealand/kerikeri/kerikeri-airport",
-        "note": "Kerikeri Airport location, Wiroa Road"
+        "url": "https://www.hertz.co.nz/p/car-rentals/new-zealand/kerikeri/kerikeri-airport"
       },
       {
         "name": "Thrifty",
-        "url": "https://www.thrifty.com/us/en/location",
-        "note": "listed by Bay of Islands Airport"
+        "url": "https://www.thrifty.com/us/en/location"
       },
       {
         "name": "Far North Rentals",
-        "url": "https://farnorthrentals.co.nz/",
-        "note": "listed by Bay of Islands Airport"
+        "url": "https://farnorthrentals.co.nz/"
       },
       {
         "name": "Blue Star Car Rentals",
-        "url": "https://bluestarcarrentals.co.nz/",
-        "note": "listed by Bay of Islands Airport"
+        "url": "https://bluestarcarrentals.co.nz/"
       },
       {
         "name": "VanGo Rentals",
-        "url": "https://www.vangorentals.nz",
-        "note": "listed by Bay of Islands Airport"
+        "url": "https://www.vangorentals.nz"
       }
     ],
-    "sources": "Bay of Islands Airport car rentals page, Avis location page, bay-of-islands.co.nz rental car guide; checked 2 January 2027"
+    "sources": "Bay of Islands Airport car rentals page; checked 2 January 2027"
   },
   "airport": {
     "hours": [
