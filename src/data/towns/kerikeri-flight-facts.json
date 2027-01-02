@@ -99,27 +99,65 @@
     "inTerminal": [
       {
         "name": "Avis",
-        "url": "https://www.avis.com/en/locations/nz/kerikeri/kke",
+        "url": "https://www.avis.co.nz/",
         "note": "counter in the main terminal, opposite the café; cars in the main car park a short walk away"
       },
       {
         "name": "Budget",
-        "url": "https://www.budget.com/en/locations/nz/kerikeri/kke",
+        "url": "https://www.budget.co.nz/en/locations/nz/kerikeri-ni/kke",
         "note": "desk in the arrivals hall, open for incoming flights"
       }
     ],
     "atAirport": [
       {
         "name": "Hertz",
-        "url": "https://www.hertz.com/us/en/location/NewZealand/Kerikeri/KKET50",
-        "note": "listed at Kerikeri Airport, Wiroa Road"
+        "url": "https://www.hertz.co.nz/p/car-rentals/new-zealand/kerikeri/kerikeri-airport",
+        "note": "Kerikeri Airport location, Wiroa Road"
       },
       {
         "name": "Thrifty",
-        "url": "https://www.thrifty.co.nz",
-        "note": "listed at Kerikeri Airport, Wiroa Road"
+        "url": "https://www.thrifty.com/us/en/location",
+        "note": "listed by Bay of Islands Airport"
+      },
+      {
+        "name": "Far North Rentals",
+        "url": "https://farnorthrentals.co.nz/",
+        "note": "listed by Bay of Islands Airport"
+      },
+      {
+        "name": "Blue Star Car Rentals",
+        "url": "https://bluestarcarrentals.co.nz/",
+        "note": "listed by Bay of Islands Airport"
+      },
+      {
+        "name": "VanGo Rentals",
+        "url": "https://www.vangorentals.nz",
+        "note": "listed by Bay of Islands Airport"
       }
     ],
-    "sources": "Avis and Hertz location pages, bay-of-islands.co.nz rental car guide, Kayak Kerikeri Airport listings; checked 2 January 2027"
+    "sources": "Bay of Islands Airport car rentals page, Avis location page, bay-of-islands.co.nz rental car guide; checked 2 January 2027"
+  },
+  "airport": {
+    "hours": [
+      {
+        "k": "Terminal opens",
+        "v": "60 minutes before the first scheduled flight"
+      },
+      {
+        "k": "Terminal closes",
+        "v": "60 minutes after the last flight of the day"
+      },
+      {
+        "k": "Café (Northern Base)",
+        "v": "opens 75 minutes before Air New Zealand departures"
+      },
+      {
+        "k": "Avis desk",
+        "v": "Mon–Fri 8:30am–5:30pm, Sat–Sun 9:00am–5:30pm"
+      }
+    ],
+    "flightTypes": "Scheduled flights are domestic only, to and from Auckland, with Air New Zealand and Barrier Air. There are no scheduled international flights. The airport says it is a certified Place of First Arrival within New Zealand border control, so an international arrival, such as a private jet, has to be arranged ahead with the airport and NZ Customs.",
+    "charters": "Yes. The airport handles charter, general aviation, helicopter and business jet flights, and says it receives dozens of business jets a year, mostly in summer. Jets land on a 1,190 m sealed runway; slots are required, so confirm parking with the airport first. Jet A1 and Avgas are available to GoFuel account holders, and ground handling (marshalling, ground power, baggage, passenger help) can be booked.",
+    "sources": "bayofislandsairport.co.nz passenger information, facilities and airfield services pages; Avis location page; AC-U-KWIK NZKK; Wikipedia. Checked 2 January 2027"
   }
 }

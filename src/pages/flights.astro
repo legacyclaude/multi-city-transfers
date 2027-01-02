@@ -25,8 +25,15 @@ const title = 'Kerikeri (KKE) Flights — Every Air New Zealand Service | Bay of
 const description = `Every Air New Zealand flight between Auckland and Kerikeri / Bay of Islands: terminals, usual gates, aircraft and seats, flight times and on-time record, plus fixed-price airport transfers.`;
 const canonical = 'https://multi-city-transfers.pages.dev/flights';
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [...t.arrivals.flatMap(arrQs), ...t.departures.flatMap(depQs)].map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
-const rq = { q: 'Which rental car companies are at Kerikeri Airport?', a: `Avis and Budget have desks inside the Kerikeri Airport terminal. Hertz and Thrifty are also listed at the airport on Wiroa Road. Desks keep set hours, so book ahead, or skip the queue with a private transfer that meets your flight.` };
+const rq = { q: 'Which rental car companies are at Kerikeri Airport?', a: `Avis and Budget have desks inside the Kerikeri Airport terminal. Hertz, Thrifty, Far North Rentals, Blue Star Car Rentals and VanGo Rentals also serve the airport. Desks keep set hours, so book ahead, or skip the queue with a private transfer that meets your flight.` };
 faqSchema.mainEntity.push({ '@type': 'Question', name: rq.q, acceptedAnswer: { '@type': 'Answer', text: rq.a } });
+const ap = x.airport;
+const apQs = [
+  { q: 'What are Kerikeri Airport opening hours?', a: `The terminal opens ${ap.hours[0].v} and closes ${ap.hours[1].v}. The Northern Base café ${ap.hours[2].v}.` },
+  { q: 'Does Kerikeri Airport have international flights?', a: ap.flightTypes },
+  { q: 'Can private jets and charters land at Kerikeri Airport?', a: ap.charters },
+];
+apQs.forEach((i) => faqSchema.mainEntity.push({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } }));
 const jsonld = [faqSchema];
 ---
 <Base title={title} description={description} canonical={canonical} jsonld={jsonld}>
@@ -156,6 +163,20 @@ const jsonld = [faqSchema];
   ))}
 </div></section>
 
+<!-- AIRPORT INFO -->
+<section id="airport-info" class="band"><div class="wrap">
+  <h2 class="grp">About {t.airportName}</h2>
+  <p class="grpsub">Opening hours, flight types, and charters and private jets at {t.name} / {t.region} Airport ({t.code}).</p>
+  <article class="fl">
+    <div class="ground">
+      <h4>Opening hours</h4>
+      <ul>{ap.hours.map((h) => (<li><span>{h.k}</span><b>{h.v}</b></li>))}</ul>
+    </div>
+    <dl class="qa">{apQs.map((i) => (<div><dt>{i.q}</dt><dd>{i.a}</dd></div>))}</dl>
+    <div class="fcta"><span>Arriving by charter or private jet?</span><a href="#book" class="btn grad">Book your ground transfer →</a></div>
+  </article>
+</div></section>
+
 <!-- RENTAL CARS -->
 <section id="rental-cars"><div class="wrap">
   <h2 class="grp">Rental cars at {t.airportName}</h2>
@@ -164,8 +185,8 @@ const jsonld = [faqSchema];
     <div class="ground">
       <h4>Desks inside the terminal</h4>
       <ul>{x.rentals.inTerminal.map((c) => (<li><span><a href={c.url} rel="noopener" target="_blank">{c.name}</a> — {c.note}</span><b>In terminal</b></li>))}</ul>
-      <h4>Also listed at the airport</h4>
-      <ul>{x.rentals.atAirport.map((c) => (<li><span><a href={c.url} rel="noopener" target="_blank">{c.name}</a> — {c.note}</span><b>At the airport</b></li>))}</ul>
+      <h4>Also serving the airport</h4>
+      <ul>{x.rentals.atAirport.map((c) => (<li><span><a href={c.url} rel="noopener" target="_blank">{c.name}</a> — {c.note}</span><b>Serves KKE</b></li>))}</ul>
     </div>
     <dl class="qa"><div><dt>{rq.q}</dt><dd>{rq.a}</dd></div></dl>
     <div class="fcta"><span>Rather be met at arrivals?</span><a href="#book" class="btn grad">Book a private transfer →</a></div>
