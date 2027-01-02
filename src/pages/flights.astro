@@ -1,10 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import t from '../data/towns/kerikeri.json';
-const arrLead = (f) => `${t.airline} flight ${f.fl} operates daily from ${t.hub} (${t.hubCode}) to ${t.name} / ${t.region} (${t.code}), arriving around ${f.time} on a ${f.aircraft} — about a 50-minute flight.`;
-const depLead = (f) => `${t.airline} flight ${f.fl} departs ${t.name} (${t.code}) for ${t.hub} (${t.hubCode}) around ${f.time} on a ${f.aircraft} — about a 50-minute flight.`;
+import x from '../data/towns/kerikeri-flight-facts.json';
+const r = x.route, a = x.aircraft, akl = x.akl, kke = x.kke;
+const fx = (f) => x.flights[f.fl] || {};
+const seats = (f) => f.aircraft.includes('ATR') ? a.atr.seats : a.dash8.seats;
+const planeLine = (f) => `It's flown by ${r.operator} on a ${seats(f)}-seat ${f.aircraft}` + (fx(f).atrSometimes ? `, sometimes swapped for a ${a.atr.seats}-seat ${a.atr.name}.` : '.');
+const arrLead = (f) => `${t.airline} flight ${f.fl} leaves ${t.hub} Airport's ${akl.terminal} at ${fx(f).dep || ''} and lands at ${t.name} / ${t.region} (${t.code}) around ${f.time}. It's a ${r.distanceKm} km hop scheduled at ${r.scheduled}, and the actual flying time is usually ${r.airborne}. ${planeLine(f)}`;
+const depLead = (f) => `${t.airline} flight ${f.fl} leaves ${t.name} (${t.code}) around ${f.time} and lands at ${t.hub} Airport's ${akl.terminal} around ${fx(f).arr || ''}. It's a ${r.distanceKm} km hop scheduled at ${r.scheduled}, and the actual flying time is usually ${r.airborne}. ${planeLine(f)}`;
+const seatQ = (f) => ({ q: `How many seats are on ${f.fl}?`, a: `${seats(f)} seats on the ${f.aircraft}, in ${a.dash8.layout}. On board it's ${a.dash8.onboard}.` + (fx(f).atrSometimes ? ` On some days the flight uses a ${a.atr.seats}-seat ${a.atr.name} instead.` : '') });
+const onTimeQ = (f) => ({ q: `Is ${f.fl} usually on time?`, a: `Usually, yes. Flight tracking data shows ${fx(f).onTime} (to ${x.checked}).` + (fx(f).inbound ? ` The aircraft arrives on ${fx(f).inbound} from ${t.hub}, so a late ${fx(f).inbound} can hold this departure back.` : '') });
+const arrQs = (f) => [
+  { q: `Which Auckland terminal does ${f.fl} leave from?`, a: `The ${akl.terminal}, not the International Terminal. Check in with ${t.airline} (Zones A and B); check-in usually closes ${r.checkInClose} before departure.` },
+  { q: `Which gate does ${f.fl} leave from in Auckland?`, a: `Usually one of the ${akl.gateArea}, recently gate ${fx(f).gates}. Gates can change on the day, so check the screens. Koru members can use the ${akl.lounge.replace(' for Koru members','')} nearby.` },
+  { q: `Which gate does ${f.fl} arrive at in Kerikeri?`, a: `Kerikeri has a ${kke.terminal}, with no numbered gates or airbridges. You ${kke.boarding.split(';')[0]}, and bags are ${kke.bags}. Your driver meets you in the terminal.` },
+  seatQ(f), onTimeQ(f),
+];
+const depQs = (f) => [
+  { q: `Which terminal does ${f.fl} leave from in Kerikeri?`, a: `Kerikeri Airport has one terminal, at ${kke.address}. It opens ${kke.opens}, check-in usually closes ${r.checkInClose} before departure, and you walk across the apron to board.` },
+  { q: `Where does ${f.fl} arrive in Auckland?`, a: `At the ${akl.terminal}, usually at one of the regional gates (recently gate ${fx(f).gates}), with bags typically on carousel ${akl.carousel}. The International Terminal is about a 10-minute walk, or a free transfer bus every 15 minutes.` },
+  seatQ(f), onTimeQ(f),
+];
+const title = 'Kerikeri (KKE) Flights — Every Air New Zealand Service | Bay of Islands Transfers';
+const description = `Every Air New Zealand flight between Auckland and Kerikeri / Bay of Islands: terminals, usual gates, aircraft and seats, flight times and on-time record, plus fixed-price airport transfers.`;
+const canonical = 'https://multi-city-transfers.pages.dev/flights';
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [...t.arrivals.flatMap(arrQs), ...t.departures.flatMap(depQs)].map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
+const jsonld = [faqSchema];
 ---
-<Base title='Kerikeri (KKE) Flights — Every Air New Zealand Service | Bay of Islands Transfers'>
+<Base title={title} description={description} canonical={canonical} jsonld={jsonld}>
 <style is:global>
   :root{
     --night:#16102b;--panel:#241a47;--ink:#1c1630;--ink-soft:#5f5873;--page:#f4f0ea;--surface:#fff;
@@ -56,6 +79,10 @@ const depLead = (f) => `${t.airline} flight ${f.fl} departs ${t.name} (${t.code}
   .facts .f{background:var(--page);border-radius:10px;padding:12px 14px}
   .facts .f span{display:block;font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:5px}
   .facts .f b{font-size:1.02rem}
+  .qa{margin:0 0 18px;border-top:1px solid var(--line)}
+  .qa div{padding:12px 0;border-bottom:1px solid var(--line)}
+  .qa dt{font-weight:700;font-size:.96rem;margin:0 0 4px}
+  .qa dd{margin:0;color:var(--ink-soft);font-size:.94rem}
   .ground h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin:0 0 10px}
   .ground ul{list-style:none;margin:0 0 18px;padding:0}
   .ground li{padding:8px 0;border-bottom:1px solid var(--page);font-size:.94rem;display:flex;justify-content:space-between;gap:12px}
@@ -104,10 +131,14 @@ const depLead = (f) => `${t.airline} flight ${f.fl} departs ${t.name} (${t.code}
     <div class="route">{t.hubCode} → {t.code} · {t.airline} · daily</div>
     <p class="lead">{arrLead(f)}</p>
     <div class="facts">
-      <div class="f"><span>Arrives</span><b>{f.time}</b></div>
-      <div class="f"><span>Flight time</span><b>{t.flightTime}</b></div>
+      <div class="f"><span>Departs AKL</span><b>{fx(f).dep}</b></div>
+      <div class="f"><span>Arrives KKE</span><b>{f.time}</b></div>
       <div class="f"><span>Aircraft</span><b>{f.aircraft}</b></div>
-      <div class="f"><span>From</span><b>{t.hub}</b></div>
+      <div class="f"><span>Seats</span><b>{seats(f)}</b></div>
+      <div class="f"><span>AKL terminal</span><b>Domestic</b></div>
+      <div class="f"><span>AKL gate (usual)</span><b>{fx(f).gates}</b></div>
+      <div class="f"><span>KKE arrival</span><b>Walk to terminal</b></div>
+      <div class="f"><span>Flying time</span><b>{r.airborne.replace(' to ','–').replace('minutes','min')}</b></div>
     </div>
     <div class="ground">
       <h4>Getting from {t.airportName}</h4>
@@ -116,6 +147,8 @@ const depLead = (f) => `${t.airline} flight ${f.fl} departs ${t.name} (${t.code}
         {t.driveTimes.map((d) => (<li><span>To {d.to}</span><b>{d.t}</b></li>))}
       </ul>
     </div>
+    <div class="ground"><h4>{f.fl} flight facts</h4></div>
+    <dl class="qa">{arrQs(f).map((i) => (<div><dt>{i.q}</dt><dd>{i.a}</dd></div>))}</dl>
     <div class="fcta"><span>Landing on {f.fl}?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
   </article>
   ))}
@@ -132,10 +165,14 @@ const depLead = (f) => `${t.airline} flight ${f.fl} departs ${t.name} (${t.code}
     <div class="route">{t.code} → {t.hubCode} · {t.airline} · daily</div>
     <p class="lead">{depLead(f)}</p>
     <div class="facts">
-      <div class="f"><span>Departs</span><b>{f.time}</b></div>
-      <div class="f"><span>Flight time</span><b>{t.flightTime}</b></div>
+      <div class="f"><span>Departs KKE</span><b>{f.time}</b></div>
+      <div class="f"><span>Arrives AKL</span><b>{fx(f).arr}</b></div>
       <div class="f"><span>Aircraft</span><b>{f.aircraft}</b></div>
-      <div class="f"><span>To</span><b>{t.hub}</b></div>
+      <div class="f"><span>Seats</span><b>{seats(f)}</b></div>
+      <div class="f"><span>KKE boarding</span><b>Walk to aircraft</b></div>
+      <div class="f"><span>AKL terminal</span><b>Domestic</b></div>
+      <div class="f"><span>AKL gate (usual)</span><b>{fx(f).gates}</b></div>
+      <div class="f"><span>Flying time</span><b>{r.airborne.replace(' to ','–').replace('minutes','min')}</b></div>
     </div>
     <div class="ground">
       <h4>Transfer to the airport</h4>
@@ -145,6 +182,8 @@ const depLead = (f) => `${t.airline} flight ${f.fl} departs ${t.name} (${t.code}
         <li><span>From Russell (via Opua ferry)</span><b>~25 min</b></li>
       </ul>
     </div>
+    <div class="ground"><h4>{f.fl} flight facts</h4></div>
+    <dl class="qa">{depQs(f).map((i) => (<div><dt>{i.q}</dt><dd>{i.a}</dd></div>))}</dl>
     <div class="fcta"><span>Flying out on {f.fl}?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
   </article>
   ))}

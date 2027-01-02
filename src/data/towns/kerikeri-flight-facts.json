@@ -1,0 +1,49 @@
+{
+  "_note": "Per-flight reference facts for the Kerikeri flights page. Kept separate from kerikeri.json so the twice-daily board update can't overwrite them. Sources: Air New Zealand, Bay of Islands Airport, Kerikeri Airport (Wikipedia), FlightConnections, Airportia, Trip.com/VariFlight flight status. Checked 2 January 2027; gates and aircraft can change on the day.",
+  "checked": "2 January 2027",
+  "route": {
+    "distanceKm": 209,
+    "scheduled": "50 minutes",
+    "airborne": "35 to 40 minutes",
+    "checkInClose": "30 minutes",
+    "operator": "Air New Zealand Link (Air Nelson)"
+  },
+  "aircraft": {
+    "dash8": {
+      "name": "Dash 8-300 (Q300)",
+      "seats": 50,
+      "layout": "2-2 seating, no middle seat",
+      "onboard": "a snack, with no Wi-Fi, screens or power outlets"
+    },
+    "atr": {
+      "name": "ATR 72",
+      "seats": 68
+    }
+  },
+  "akl": {
+    "terminal": "Domestic Terminal",
+    "checkIn": "Air New Zealand check-in, Zones A and B",
+    "gateArea": "regional gates at the far end of the domestic terminal, past the food court",
+    "lounge": "Air New Zealand regional lounge for Koru members",
+    "carousel": "3"
+  },
+  "kke": {
+    "terminal": "single terminal building, opened June 2019",
+    "boarding": "walk across the apron to and from the aircraft; there are no numbered gates or airbridges",
+    "bags": "collected inside the terminal",
+    "opens": "60 minutes before each scheduled flight",
+    "address": "218 Wiroa Road, Kerikeri",
+    "runway": "1,190 m sealed runway",
+    "operator": "Far North Holdings"
+  },
+  "flights": {
+    "NZ5276": { "dep": "11:30", "arr": "12:20", "gates": "43 or 46", "atrSometimes": true, "onTime": "97% of its last 30 arrivals on time" },
+    "NZ5444": { "dep": "12:25", "arr": "13:15", "gates": "39", "atrSometimes": true, "onTime": "100% of its last 30 arrivals on time" },
+    "NZ5268": { "dep": "13:45", "arr": "14:35", "gates": "42", "atrSometimes": true, "onTime": "100% of its last 30 arrivals on time" },
+    "NZ5270": { "dep": "16:15", "arr": "17:05", "gates": "46", "atrSometimes": false, "onTime": "97% of its last 30 arrivals on time" },
+    "NZ5267": { "dep": "09:55", "arr": "10:45", "gates": "42", "atrSometimes": false, "onTime": "93% of its last 30 arrivals on time" },
+    "NZ5273": { "dep": "12:50", "arr": "13:40", "gates": "46", "atrSometimes": false, "onTime": "93% of its last 30 arrivals on time" },
+    "NZ5443": { "dep": "13:50", "arr": "14:40", "gates": "42", "atrSometimes": false, "onTime": "100% of its last 30 arrivals on time", "inbound": "NZ5444" },
+    "NZ5269": { "dep": "15:10", "arr": "16:00", "gates": "39", "atrSometimes": false, "onTime": "97% of its last 30 arrivals on time" }
+  }
+}
