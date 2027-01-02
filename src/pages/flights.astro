@@ -25,6 +25,8 @@ const title = 'Kerikeri (KKE) Flights — Every Air New Zealand Service | Bay of
 const description = `Every Air New Zealand flight between Auckland and Kerikeri / Bay of Islands: terminals, usual gates, aircraft and seats, flight times and on-time record, plus fixed-price airport transfers.`;
 const canonical = 'https://multi-city-transfers.pages.dev/flights';
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [...t.arrivals.flatMap(arrQs), ...t.departures.flatMap(depQs)].map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })) };
+const rq = { q: 'Which rental car companies are at Kerikeri Airport?', a: `Avis and Budget have desks inside the Kerikeri Airport terminal. Hertz and Thrifty are also listed at the airport on Wiroa Road. Desks keep set hours, so book ahead, or skip the queue with a private transfer that meets your flight.` };
+faqSchema.mainEntity.push({ '@type': 'Question', name: rq.q, acceptedAnswer: { '@type': 'Answer', text: rq.a } });
 const jsonld = [faqSchema];
 ---
 <Base title={title} description={description} canonical={canonical} jsonld={jsonld}>
@@ -152,6 +154,22 @@ const jsonld = [faqSchema];
     <div class="fcta"><span>Landing on {f.fl}?</span><a href="#book" class="btn grad">Book this transfer →</a></div>
   </article>
   ))}
+</div></section>
+
+<!-- RENTAL CARS -->
+<section id="rental-cars"><div class="wrap">
+  <h2 class="grp">Rental cars at {t.airportName}</h2>
+  <p class="grpsub">Rental desks at {t.name} / {t.region} Airport ({t.code}). Prefer not to drive after your flight? Our private transfer meets every arrival at a fixed price.</p>
+  <article class="fl">
+    <div class="ground">
+      <h4>Desks inside the terminal</h4>
+      <ul>{x.rentals.inTerminal.map((c) => (<li><span><a href={c.url} rel="noopener" target="_blank">{c.name}</a> — {c.note}</span><b>In terminal</b></li>))}</ul>
+      <h4>Also listed at the airport</h4>
+      <ul>{x.rentals.atAirport.map((c) => (<li><span><a href={c.url} rel="noopener" target="_blank">{c.name}</a> — {c.note}</span><b>At the airport</b></li>))}</ul>
+    </div>
+    <dl class="qa"><div><dt>{rq.q}</dt><dd>{rq.a}</dd></div></dl>
+    <div class="fcta"><span>Rather be met at arrivals?</span><a href="#book" class="btn grad">Book a private transfer →</a></div>
+  </article>
 </div></section>
 
 <!-- DEPARTURES -->

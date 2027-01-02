@@ -37,13 +37,89 @@
     "operator": "Far North Holdings"
   },
   "flights": {
-    "NZ5276": { "dep": "11:30", "arr": "12:20", "gates": "43 or 46", "atrSometimes": true, "onTime": "97% of its last 30 arrivals on time" },
-    "NZ5444": { "dep": "12:25", "arr": "13:15", "gates": "39", "atrSometimes": true, "onTime": "100% of its last 30 arrivals on time" },
-    "NZ5268": { "dep": "13:45", "arr": "14:35", "gates": "42", "atrSometimes": true, "onTime": "100% of its last 30 arrivals on time" },
-    "NZ5270": { "dep": "16:15", "arr": "17:05", "gates": "46", "atrSometimes": false, "onTime": "97% of its last 30 arrivals on time" },
-    "NZ5267": { "dep": "09:55", "arr": "10:45", "gates": "42", "atrSometimes": false, "onTime": "93% of its last 30 arrivals on time" },
-    "NZ5273": { "dep": "12:50", "arr": "13:40", "gates": "46", "atrSometimes": false, "onTime": "93% of its last 30 arrivals on time" },
-    "NZ5443": { "dep": "13:50", "arr": "14:40", "gates": "42", "atrSometimes": false, "onTime": "100% of its last 30 arrivals on time", "inbound": "NZ5444" },
-    "NZ5269": { "dep": "15:10", "arr": "16:00", "gates": "39", "atrSometimes": false, "onTime": "97% of its last 30 arrivals on time" }
+    "NZ5276": {
+      "dep": "11:30",
+      "arr": "12:20",
+      "gates": "43 or 46",
+      "atrSometimes": true,
+      "onTime": "97% of its last 30 arrivals on time"
+    },
+    "NZ5444": {
+      "dep": "12:25",
+      "arr": "13:15",
+      "gates": "39",
+      "atrSometimes": true,
+      "onTime": "100% of its last 30 arrivals on time"
+    },
+    "NZ5268": {
+      "dep": "13:45",
+      "arr": "14:35",
+      "gates": "42",
+      "atrSometimes": true,
+      "onTime": "100% of its last 30 arrivals on time"
+    },
+    "NZ5270": {
+      "dep": "16:15",
+      "arr": "17:05",
+      "gates": "46",
+      "atrSometimes": false,
+      "onTime": "97% of its last 30 arrivals on time"
+    },
+    "NZ5267": {
+      "dep": "09:55",
+      "arr": "10:45",
+      "gates": "42",
+      "atrSometimes": false,
+      "onTime": "93% of its last 30 arrivals on time"
+    },
+    "NZ5273": {
+      "dep": "12:50",
+      "arr": "13:40",
+      "gates": "46",
+      "atrSometimes": false,
+      "onTime": "93% of its last 30 arrivals on time"
+    },
+    "NZ5443": {
+      "dep": "13:50",
+      "arr": "14:40",
+      "gates": "42",
+      "atrSometimes": false,
+      "onTime": "100% of its last 30 arrivals on time",
+      "inbound": "NZ5444"
+    },
+    "NZ5269": {
+      "dep": "15:10",
+      "arr": "16:00",
+      "gates": "39",
+      "atrSometimes": false,
+      "onTime": "97% of its last 30 arrivals on time"
+    }
+  },
+  "rentals": {
+    "inTerminal": [
+      {
+        "name": "Avis",
+        "url": "https://www.avis.com/en/locations/nz/kerikeri/kke",
+        "note": "counter in the main terminal, opposite the café; cars in the main car park a short walk away"
+      },
+      {
+        "name": "Budget",
+        "url": "https://www.budget.com/en/locations/nz/kerikeri/kke",
+        "note": "desk in the arrivals hall, open for incoming flights"
+      }
+    ],
+    "atAirport": [
+      {
+        "name": "Hertz",
+        "url": "https://www.hertz.com/us/en/location/NewZealand/Kerikeri/KKET50",
+        "note": "listed at Kerikeri Airport, Wiroa Road"
+      },
+      {
+        "name": "Thrifty",
+        "url": "https://www.thrifty.co.nz",
+        "note": "listed at Kerikeri Airport, Wiroa Road"
+      }
+    ],
+    "sources": "Avis and Hertz location pages, bay-of-islands.co.nz rental car guide, Kayak Kerikeri Airport listings; checked 2 January 2027"
   }
 }
